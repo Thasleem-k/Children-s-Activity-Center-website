@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidJoy | Children's Activity Center - Music, Art & Sports</title>
+    <link rel="icon" href="../assets/images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    
+
+    <style>
+        @media screen and (max-width: 768px) {
+            /* 1. Force the parent container to expand to the edges on mobile */
+            #dashboard-info .container {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding-left: 12px !important;  /* Controls the small outer left space */
+                padding-right: 12px !important; /* Controls the small outer right space */
+                box-sizing: border-box !important;
+            }
+
+            /* 2. Setup the grid layout structure for vertical stacking */
+            #dashboard-info .feature-grid {
+                display: flex !important;
+                flex-direction: column !important; 
+                align-items: center !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                gap: 16px !important; /* Gap between stacked cards */
+                box-sizing: border-box !important;
+            }
+
+            /* 3. Make the card fill out 100% of the newly widened space */
+            #dashboard-info .feature-box {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 100% !important;
+                padding: 40px 24px !important; /* Comfortable internal text spacing */
+                box-sizing: border-box !important;
+            }
+        }
+        @media screen and (max-width: 768px) {
+            
+            /* 1. Force the CTA container block to expand to the viewport edges */
+            .cta-bottom .container {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding-left: 12px !important;  /* Perfect outer spacing to match your features */
+                padding-right: 12px !important;
+                box-sizing: border-box !important;
+            }
+
+            /* 2. Break the card out of its desktop row constraints */
+            .cta-bottom .cta-card {
+                display: flex !important;
+                flex-direction: column !important; /* Stack text on top of button */
+                align-items: center !important;    /* Center everything alignment-wise */
+                text-align: center !important;     /* Center align the text strings */
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 40px 24px !important;     /* Balanced internal text breathing room */
+                gap: 24px !important;              /* Clean layout separation space above button */
+                box-sizing: border-box !important;
+            }
+
+            /* 3. Ensure the inner text section opens to full span */
+            .cta-bottom .cta-info {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            /* 4. Fine-tune heading line heights for crowded mobile screens */
+            .cta-bottom .cta-info h2 {
+                font-size: 28px !important;        /* Clean mobile typography scale */
+                margin-bottom: 12px !important;
+                line-height: 1.3 !important;
+            }
+
+            /* 5. Make sure the button is easily clickable and fits perfectly */
+            .cta-bottom .signup-cta {
+                width: 100% !important;            /* Spans full card width for easy tapping */
+                max-width: 280px !important;       /* Keeps button looking sleek and clean */
+                text-align: center !important;
+                display: inline-block !important;
+                box-sizing: border-box !important;
+            }
+        }
+        /* Place this under your CTA mobile overrides in the <head> style block */
+    @media screen and (max-width: 768px) {
+        
+        /* 1. Uncap the container limits for the specialties block */
+        .activity-categories .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-left: 12px !important;  /* Matches your other sections perfectly */
+            padding-right: 12px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 2. Switch the category horizontal row into a stacked column layout */
+        .activity-categories .category-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 16px !important; /* Balanced layout spacing between stacked cards */
+            box-sizing: border-box !important;
+        }
+
+        /* 3. Make each category card scale outward to fill the available area */
+        .activity-categories .cat-card {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 100% !important;
+            padding: 35px 24px !important; /* Balanced internal breathing room */
+            box-sizing: border-box !important;
+            text-align: center !important;  /* Keeps the card layout beautifully aligned */
+        }
+
+        /* 4. Ensure internal lists stay centered or structured neatly */
+        .activity-categories .cat-list {
+            display: inline-block !important;
+            text-align: left !important;     /* Keeps checks and labels aligned together */
+            padding: 0 !important;
+            margin: 15px 0 0 0 !important;
+            list-style: none !important;
+        }
+        
+        .activity-categories .cat-list li {
+            margin-bottom: 8px !important;
+        }
+    }
+    /* Place this under your specialties mobile overrides in the <head> style block */
+    @media screen and (max-width: 768px) {
+        
+        /* 1. Force the gallery section container to unclamp its width limits */
+        .activity-gallery .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-left: 12px !important;  /* Perfectly uniform outer side spacing */
+            padding-right: 12px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 2. Deconstruct the multi-column masonry row layout into a single vertical stack */
+        .activity-gallery .gallery-masonry {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 16px !important; /* Spacing between your stacked gallery items */
+            column-count: auto !important; /* Disables classic CSS column layouts if active */
+            box-sizing: border-box !important;
+        }
+
+        /* 3. Scale the individual gallery cards outward to the viewport boundary */
+        .activity-gallery .gallery-card {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 100% !important;
+            margin: 0 0 4px 0 !important; /* Removes any stray bottom masonry layout gaps */
+            position: relative !important;
+            overflow: hidden !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 4. Force the images inside the cards to follow fluid responsive width behavior */
+        .activity-gallery .gallery-card img {
+            width: 100% !important;
+            height: auto !important;        /* Prevents your photos from looking squished */
+            display: block !important;
+            object-fit: cover !important;    /* Assures images look crisp and clean */
+        }
+    }
+    /* Forces the social icons into a single, beautifully spaced horizontal line */
+.brand-col .social-links {
+    display: flex !important;
+    flex-direction: row !important; /* Explicitly forces horizontal alignment */
+    flex-wrap: nowrap !important;   /* Prevents wrapping to a new line on small screens */
+    justify-content: center;       /* Centers the icons globally on mobile */
+    align-items: center;
+    gap: 35px;                     /* Creates that wide, clean gap from the sample image */
+    margin-top: 25px;              /* Adds some clean separation from the paragraph above */
+    width: 100%;
+}
+
+/* Styles the individual icons to look like the minimal gold design */
+.brand-col .social-links a {
+    display: inline-flex !important;
+    color: #c4a068;                /* Elegant gold color matching your reference */
+    font-size: 22px;               /* Matches the visual scale of the reference image */
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Smooth mobile tap/hover state */
+.brand-col .social-links a:active,
+.brand-col .social-links a:hover {
+    opacity: 0.8;
+    transform: scale(1.1);
+}
+@media screen and (max-width: 768px) {
+    
+    /* 1. Reset the main section section spacing */
+    .safety-section {
+        margin-top: 80px !important;    /* Safely clears your fixed header */
+        padding-top: 45px !important;   /* Balanced top breathing space */
+        padding-bottom: 45px !important;/* Matching bottom breathing space */
+        background-color: #ffffff !important;
+    }
+
+    /* 2. Give the entire container deep, comfortable side margins */
+    .safety-section .container.safety-flex {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding-left: 24px !important;  /* Generous side gutters so content never touches the screen edge */
+        padding-right: 24px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 30px !important;
+    }
+
+    /* 3. Smooth out heading and main copy text */
+    .safety-section .safety-content {
+        width: 100% !important;
+        text-align: left !important;    /* Left-aligned for natural reading flow */
+    }
+
+    .safety-section .safety-content h2 {
+        font-size: 26px !important;
+        font-weight: 800 !important;
+        color: #1e212d !important;      /* Sharp, crisp heading contrast */
+        line-height: 1.3 !important;
+        margin-bottom: 14px !important;
+        letter-spacing: -0.3px !important;
+    }
+
+    /* Your custom purple brand highlight color */
+    .safety-section .safety-content h2 span {
+        color: #6c5ce7 !important;
+    }
+
+    .safety-section .safety-content > p {
+        font-size: 15px !important;
+        line-height: 1.6 !important;   /* Breathable line height */
+        color: #495057 !important;      /* Highly readable charcoal text */
+        margin-bottom: 30px !important;
+    }
+
+    /* 4. Format the points without any card frames or borders */
+    .safety-section .safety-points {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 28px !important;           /* Clean distance between items */
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .safety-section .point {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 16px !important;
+        background: transparent !important; /* Forces flat layout - absolutely NO button/card appearance */
+        padding: 0 !important;              /* Removes card box cushions */
+        border: none !important;            /* Eliminates frame borders */
+    }
+
+    /* 5. Clean minimalist style for the icon backgrounds */
+    .safety-section .point i {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 18px !important;
+        color: #6c5ce7 !important;       /* Clean purple icon style */
+        background: rgba(108, 92, 231, 0.08) !important; /* Soft minimal tint circle */
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;      /* Keeps layout strictly aligned */
+        border-radius: 50% !important;   /* Uses a friendly soft circle format */
+        margin: 0 !important;
+    }
+
+    /* Content text typography inside points */
+    .safety-section .point h4 {
+        font-size: 17px !important;
+        font-weight: 700 !important;
+        color: #1e212d !important;
+        margin-top: 2px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .safety-section .point p {
+        font-size: 14.5px !important;
+        line-height: 1.5 !important;
+        color: #6c757d !important;       /* Clean reading balance */
+        margin: 0 !important;
+    }
+}
+@media screen and (max-width: 768px) {
+
+    /* 1. Tighten the overall base cushion of the section wrapper */
+    .safety-section {
+        padding-bottom: 15px !important; /* Drops bottom space from 45px/50px down to a clean gap */
+    }
+
+    /* 2. Eliminate any trailing margins on the very last point item block */
+    .safety-section .safety-points {
+        margin-bottom: 0 !important;
+        gap: 20px !important; /* Optimizes the inner vertical list density */
+    }
+
+    .safety-section .point:last-child {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    /* 3. Clean up the standalone bottom certification notice paragraph */
+    .safety-section .safety-content > p:last-of-type {
+        margin-bottom: 10px !important; /* Removes massive default paragraph bottom trailing margins */
+        line-height: 1.5 !important;
+    }
+}
+/* ==========================================================================
+   MOBILE SCREEN ONLY: Safety Image Alignment and Spacing
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+
+    /* This code will be completely ignored by desktop monitors */
+    .safety-section .safety-image {
+        width: 100% !important;
+        max-width: 360px !important;      /* Maintains its clean mobile size */
+        display: flex !important;
+        justify-content: center !important;
+        
+        /* Add precise top and bottom spacing to separate the image on mobile */
+        margin-top: 20px !important;       /* Space below fixed navbar */
+        margin-bottom: 25px !important;    /* Space above heading title */
+        margin-left: auto !important;      /* Centers horizontally */
+        margin-right: auto !important;
+    }
+
+    .safety-section .safety-image img {
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+        border-radius: 24px !important;    /* Keeps your beautiful rounded card corners */
+    }
+
+}
+/* ==========================================================================
+   MOBILE ONLY: Pseudo-element styling with a bottom layout gap
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+
+    .safety-content::after {
+        content: "Our staff is CPR and First Aid certified, ensuring immediate care is always available for your peace of mind.";
+        display: block !important;
+        font-size: 14.5px !important;    /* Slightly adjusted for crisp mobile reading scales */
+        line-height: 1.5 !important;
+        color: #6c757d !important;       /* Matches your clean mobile charcoal text color */
+        margin-top: 15px !important;     /* Clean distance below the last point item */
+        padding-top: 5px !important;
+        
+        /* The gap at the bottom to separate it from the next gray section */
+        margin-bottom: 35px !important;  
+    }
+
+}
+/* ==========================================================================
+   GLOBAL GALLERY FRAMEWORK (Applies to All Screen Sizes)
+   ========================================================================== */
+.activity-gallery .gallery-card {
+    position: relative !important;
+    overflow: hidden !important; 
+    border-radius: 24px !important;    /* Clean rounded corners */
+    display: block !important;
+    width: 100% !important;
+    background: transparent !important; /* Removes any accidental backing color */
+}
+
+/* THE ULTIMATE GAP KILLER: Forces the image to snap perfectly flush to the container bottom */
+.activity-gallery .gallery-card img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;          /* Overrides default browser inline text gaps */
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Core overlay strip rules */
+.activity-gallery .gallery-overlay {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    text-align: center !important;
+    background: linear-gradient(to top, rgba(108, 92, 231, 0.95), rgba(108, 92, 231, 0.75)) !important; /* KidJoy Signature Purple */
+    z-index: 5 !important; /* Pushes layer directly on top of the image pixels */
+}
+
+/* Clean text layout styling */
+.activity-gallery .gallery-overlay span {
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    display: block !important;
+    letter-spacing: 0.5px !important;
+    padding: 14px 10px !important; /* Balanced inner bar spacing */
+    margin: 0 !important;
+}
+
+
+/* ==========================================================================
+   DESKTOP SCREEN ONLY: Slider Hover Interaction (Wider than 768px)
+   ========================================================================== */
+@media screen and (min-width: 769px) {
+    
+    /* Hide the bar completely under the bottom frame edge on desktop */
+    .activity-gallery .gallery-overlay {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        transform: translateY(100%) !important; /* Pushed out of view */
+        transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, visibility 0.3s ease-in-out !important;
+    }
+
+    /* ONLY show it when the cursor pointer sits on top of the card */
+    .activity-gallery .gallery-card:hover .gallery-overlay {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateY(0) !important; /* Slides up directly over image pixels */
+    }
+}
+
+
+/* ==========================================================================
+   MOBILE SCREEN ONLY: Permanently Visible Layout (768px and below)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    
+    .activity-gallery .gallery-card {
+        margin-bottom: 24px !important; /* Comfortable spacing between stacked phone rows */
+    }
+
+    /* Force the purple label strip to be permanently locked into view on mobile */
+    .activity-gallery .gallery-overlay {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateY(0) !important; /* Completely bypasses hover states */
+    }
+}
+    </style>
+</head>
+
+
+<body>
+
+    <header class="header">
+    <div class="container nav-flex-container">
+        
+        <div class="logo">
+    <a href="home1.html">
+        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+    </a>
+</div>
+
+        <nav class="main-nav">
+            <ul class="nav-links">
+                <li class="dropdown">
+    <a href="#" class="nav-item active">Home <i class="fas fa-chevron-down"></i></a>
+    <ul class="dropdown-menu">
+        <li><a href="home1.html" class="active-sub">Home-1</a></li>
+        <li><a href="home2.html">Home-2</a></li>
+    </ul>
+</li>
+                <li><a href="about.html" class="nav-item">About</a></li>
+                <li><a href="services.html" class="nav-item">Services</a></li>
+                <li><a href="blog.html" class="nav-item">Blog</a></li>
+                <li><a href="contact.html" class="nav-item">Contact</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-item">Dashboard <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="admin.html">Admin Dashboard</a></li>
+                        <li><a href="user.html">User Dashboard</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-right">
+    <div class="utility-icons">
+        <button id="theme-toggle" class="icon-btn" title="Toggle Dark/Light Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+        
+<button type="button" class="btn btn-primary" id="rtl-toggle">
+  <span class="ltr-text"> RTL</span>
+  <span class="rtl-text" style="display:none;"> LTR</span>
+</button>       
+ <button id="menu-open" class="icon-btn mobile-only-btn" title="Open Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div class="auth-buttons">
+        <a href="login.html" class="login-text">Login</a>
+        <!-- Add this to your navbar links -->
+<a href="enroll.html" class="nav-enroll-btn">Enroll</a>
+    </div>
+</div>
+    </div>
+</header>
+<section class="kj-custom-hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../plugins/images/image.webp');">
+    <div class="container">
+        <div class="kj-custom-content">
+            <div class="kj-custom-badge"><i class="fas fa-check-circle"></i> Secure Parent Portal & Dashboard</div>
+            
+            <h1 class="kj-custom-title">
+                The Best Place for <span>Kid's</span> <br>
+                Music, Art & <span>Sports</span>
+            </h1>
+            
+            <p class="kj-custom-text">
+                Join 500+ happy families. Manage your child's classes, sign digital <br>
+                waivers, and track progress all in one place.
+            </p>
+
+            <div class="kj-custom-btns">
+                <a href="enroll.html" class="kj-btn-solid">Start Enrollment</a>
+                <a href="admin.html" class="kj-btn-border">How it Works</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="dashboard-info" class="section-padding dashboard-preview">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2>The <span>KidJoy</span> Dashboard Features</h2>
+            <p>We've simplified everything for busy parents.</p>
+        </div>
+        
+        <div class="kj-mobile-breakout">
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <div class="icon-circle purple-bg"><i class="fas fa-file-contract"></i></div>
+                    <h3>Digital Waivers</h3>
+                    <p>Sign all participation and safety waivers instantly through our digital portal.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="icon-circle orange-bg"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>Session Schedules</h3>
+                    <p>Real-time updates on class times, locations, and instructor details.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="icon-circle purple-bg"><i class="fas fa-wallet"></i></div>
+                    <h3>Secure Payments</h3>
+                    <p>Fast and secure checkout for monthly memberships and one-time workshops.</p>
+                </div>
+            </div>
+        </div> </div>
+</section>
+
+<section class="cta-bottom">
+    <div class="container">
+        <div class="cta-card">
+            <div class="cta-info">
+                <h2>Ready to unlock <span>Joy?</span></h2>
+                <p>Sign up now and get your first session 100% free.</p>
+            </div>
+            <a href="sign up.html" class="signup-cta">Create Parent Account</a>
+        </div>
+    </div>
+</section>
+<section class="activity-categories section-padding">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2>Explore Our <span>Specialties</span></h2>
+            <p>Tailored programs designed to spark curiosity and build core skills.</p>
+        </div>
+        <div class="category-grid">
+            <div class="cat-card">
+                <div class="cat-icon purple-text"><i class="fas fa-guitar"></i></div>
+               
+                <p>From piano basics to choir groups, we help kids find their unique voice.</p>
+                <ul class="cat-list">
+                    <li><i class="fas fa-check"></i> Piano & Violin</li>
+                    <li><i class="fas fa-check"></i> Vocal Training</li>
+                </ul>
+            </div>
+            <div class="cat-card">
+                <div class="cat-icon orange-text"><i class="fas fa-paint-brush"></i></div>
+                <p>Unleashing creativity through pottery, painting, and digital design.</p>
+                <ul class="cat-list">
+                    <li><i class="fas fa-check"></i> Canvas Painting</li>
+                    <li><i class="fas fa-check"></i> 3D Sculpture</li>
+                </ul>
+            </div>
+            <div class="cat-card">
+                <div class="cat-icon purple-text"><i class="fas fa-running"></i></div>
+                
+                <p>Building teamwork and physical health through fun, non-competitive play.</p>
+                <ul class="cat-list">
+                    <li><i class="fas fa-check"></i> Junior Soccer</li>
+                    <li><i class="fas fa-check"></i> Gymnastics</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="safety-section section-padding">
+    <div class="container safety-flex">
+        <div class="safety-image">
+            <img src="../plugins/images/image5.webp" alt="Safe Environment">
+        </div>
+        <div class="safety-content">
+            <h2>Your Child's <span>Safety</span> is Our #1 Priority</h2>
+            <p>We understand that trust is earned. Our facility is designed with child-safety at the forefront of every activity.</p>
+            <div class="safety-points">
+                <div class="point">
+                    <i class="fas fa-id-card"></i>
+                    <div>
+                        <h4>Background Checked</h4>
+                        <p>All staff undergo rigorous multi-level background screenings.</p>
+                    </div>
+                </div>
+                <div class="point">
+                    <i class="fas fa-video"></i>
+                    <div>
+                        <h4>24/7 Monitoring</h4>
+                        <p>Fully monitored premises with secure check-in/out via the Parent Dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="activity-gallery section-padding">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2>Moments of <span>Pure Joy</span></h2>
+            <p>See our little explorers in action across our Music, Art, and Sports zones.</p>
+        </div>
+        <div class="gallery-masonry">
+            <div class="gallery-card">
+                <img src="../plugins/images/image2.webp" alt="Child Painting">
+                <div class="gallery-overlay"><span>Art Workshop</span></div>
+            </div>
+            <div class="gallery-card">
+                <img src="../plugins/images/image41.webp" alt="Children Playing Soccer">
+                <div class="gallery-overlay"><span>Junior Soccer</span></div>
+            </div>
+            <div class="gallery-card">
+                <img src="../plugins/images/image40.webp" alt="Child Playing Piano">
+                <div class="gallery-overlay"><span>Music Lesson</span></div>
+            </div>
+            <div class="gallery-card">
+                <img src="../plugins/images/image39.webp" alt="Group Activity">
+                <div class="gallery-overlay"><span>Group Play</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer-section">
+    <div class="container footer-grid">
+        
+        <div class="footer-col brand-col">
+            <div class="logo">
+                <a href="home1.html">
+                    <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+                </a>
+            </div>
+            <p>Empowering children through creativity and movement. Our centers provide a safe, joyful space for Music, Art, and Sports.</p>
+           <div class="social-links">
+    <a href="#"><i class="fab fa-google"></i></a>
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+</div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="about.html">About Our Center</a></li>
+                <li><a href="services.html">Activity Programs</a></li>
+                <li><a href="blog.html">Latest News</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Parent Portal</h4>
+            <ul class="footer-links">
+                <li><a href="user.html">Member Dashboard</a></li>
+                <li><a href="sign up.html">Register a Child</a></li>
+                <li><a href="login.html">Sign Digital Waiver</a></li>
+                <li><a href="#">Payment History</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Newsletter</h4>
+            <p>Get activity ideas and schedule updates in your inbox.</p>
+            <form class="footer-subscribe">
+                <input type="email" placeholder="Email Address">
+                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>&copy; 2026 KidJoy Activity Center. All rights reserved.</p>
+            <div class="bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script>
+    // 1. Instantly check and apply the saved preference on page load
+    if (localStorage.getItem('direction') === 'rtl') {
+        document.body.classList.add('rtl-mode');
+        document.documentElement.setAttribute('dir', 'rtl');
+        
+        // Handle button text visibility if the element exists yet
+        const rtlToggle = document.getElementById('rtl-toggle');
+        if (rtlToggle) {
+            rtlToggle.querySelector('.ltr-text').style.display = 'none';
+            rtlToggle.querySelector('.rtl-text').style.display = 'inline';
+        }
+    }
+
+    // 2. Listen for clicks to toggle the mode and save the new state
+    document.getElementById('rtl-toggle').addEventListener('click', function() {
+        document.body.classList.toggle('rtl-mode');
+        
+        const ltrText = this.querySelector('.ltr-text');
+        const rtlText = this.querySelector('.rtl-text');
+
+        if (document.body.classList.contains('rtl-mode')) {
+            document.documentElement.setAttribute('dir', 'rtl');
+            localStorage.setItem('direction', 'rtl'); // Saves state to browser
+            
+            if (ltrText && rtlText) {
+                ltrText.style.display = 'none';
+                rtlText.style.display = 'inline';
+            }
+        } else {
+            document.documentElement.setAttribute('dir', 'ltr');
+            localStorage.setItem('direction', 'ltr'); // Saves state to browser
+            
+            if (ltrText && rtlText) {
+                ltrText.style.display = 'inline';
+                rtlText.style.display = 'none';
+            }
+        }
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const themeBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    // 1. Check for saved user preference on load
+    const darkMode = localStorage.getItem('dark-mode');
+    if (darkMode === 'enabled') {
+        body.classList.add('dark-mode');
+        themeBtn.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+    }
+
+    // 2. Toggle Logic
+    themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        
+        const icon = themeBtn.querySelector('i');
+        if (body.classList.contains('dark-mode')) {
+            localStorage.setItem('dark-mode', 'enabled');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            localStorage.setItem('dark-mode', 'disabled');
+            icon.classList.replace('fa-sun', 'fa-moon');
+        }
+    });
+});
+</script>
+
+  <script>
+document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        e.preventDefault();
+        
+        if (!document.getElementById('vault-injected-menu')) {
+            const menuHTML = `
+                <div id="vault-injected-menu" class="v-sidebar">
+                    <div class="logo">
+                        <a href="home1.html">
+                            <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+                        </a>
+                    </div>
+                    <ul class="v-nav">
+                        <li class="v-has-drop">
+                            <a href="#" class="v-trigger">Home <i class="fas fa-chevron-down"></i></a>
+                            <ul class="v-sub">
+                                <li><a href="home1.html">Home 1</a></li>
+                                <li><a href="home2.html">Home 2</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li class="v-has-drop">
+                            <a href="#" class="v-trigger">Dashboard <i class="fas fa-chevron-down"></i></a>
+                            <ul class="v-sub">
+                                <li><a href="user.html">User</a></li> 
+                                <li><a href="admin.html">Admin</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="v-footer">
+                        <div class="v-btns">
+                            <a href="login.html" class="v-login">Login</a>
+                            <a href="enroll.html" class="nav-enroll-btn">Enroll</a>
+                        </div>
+                        <div class="v-utils">
+                            <button class="v-box" id="v-dark-btn">🌙</button>
+                            <button class="v-box" id="v-rtl-btn">RTL </button>
+                        </div>
+                    </div>
+                </div>`;
+            document.body.insertAdjacentHTML('beforeend', menuHTML);
+            
+            // --- FIXED LOGIC START ---
+
+            // 1. Dark Mode Toggle
+            document.getElementById('v-dark-btn').onclick = () => {
+                document.getElementById('theme-toggle').click();
+            };
+
+            // 2. RTL Toggle
+            document.getElementById('v-rtl-btn').onclick = () => {
+                document.getElementById('rtl-toggle').click();
+            };
+
+            // --- FIXED LOGIC END ---
+
+            document.querySelectorAll('.v-trigger').forEach(btn => {
+                btn.onclick = (event) => {
+                    event.preventDefault();
+                    btn.parentElement.classList.toggle('active');
+                };
+            });
+
+            // --- DYNAMIC ACTIVE LINK LOGIC START ---
+            // Gets the filename from the current URL browser window (e.g., 'home1.html')
+            const currentPath = window.location.pathname.split('/').pop() || 'home1.html';
+            
+            // Find all anchor links strictly inside your mobile menu container
+            const mobileLinks = document.querySelectorAll('#vault-injected-menu a');
+            
+            mobileLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPath) {
+                    link.classList.add('active');
+                    
+                    // If the active item lives inside a dropdown submenu (like Home 1 / Home 2),
+                    // automatically expand its parent dropdown container so it's visible.
+                    const parentDropdown = link.closest('.v-has-drop');
+                    if (parentDropdown) {
+                        parentDropdown.classList.add('active');
+                    }
+                }
+            });
+            // --- DYNAMIC ACTIVE LINK LOGIC END ---
+
+            // Fallback safety check for close button if it exists in your layout
+            const closeBtn = document.getElementById('v-close-btn');
+            if (closeBtn) {
+                closeBtn.onclick = () => {
+                    document.getElementById('vault-injected-menu').classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                };
+            }
+        }
+
+        const menu = document.getElementById('vault-injected-menu');
+        menu.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+});
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+    // 1. Get the current page URL
+    const currentPath = window.location.pathname.split("/").pop();
+
+    // 2. Select all navigation items
+    const navItems = document.querySelectorAll('.nav-item');
+
+    navItems.forEach(item => {
+        // Remove 'active' from everything first
+        item.classList.remove('active');
+
+        // 3. If the link matches the current page, add 'active'
+        if (item.getAttribute('href') === currentPath) {
+            item.classList.add('active');
+        }
+    });
+});
+document.addEventListener("DOMContentLoaded", function() {
+    // 1. Get the current filename from the URL
+    const path = window.location.pathname;
+    const page = path.split("/").pop() || "home1.html";
+
+    // 2. Find all nav links
+    const allLinks = document.querySelectorAll('.nav-item, .dropdown-menu li a');
+
+    allLinks.forEach(link => {
+        // Remove existing active classes first
+        link.classList.remove('active');
+        link.classList.remove('active-sub');
+
+        // 3. Match the href attribute with the current page
+        if (link.getAttribute('href') === page) {
+            if (link.classList.contains('nav-item')) {
+                link.classList.add('active');
+            } else {
+                link.classList.add('active-sub');
+                
+                // Also highlight the parent (e.g., 'Dashboard' or 'Home')
+                const parent = link.closest('.dropdown').querySelector('.nav-item');
+                if (parent) parent.classList.add('active');
+            }
+        }
+    });
+});
+</script>
+<script>
+  // This waits for your menu to be injected, then finds the active link
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+      setTimeout(() => {
+        const currentPage = window.location.pathname.split("/").pop() || "home1.html";
+        const activeLink = document.querySelector(`#vault-injected-menu a[href="${currentPage}"]`);
+        if (activeLink) {
+          activeLink.style.color = "#ff6b6b";
+          activeLink.style.fontWeight = "bold";
+        }
+      }, 10); // Small delay to ensure the menu is in the DOM
+    }
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    // 1. Get the current page filename (e.g., "home1.html")
+    const currentPath = window.location.pathname.split("/").pop();
+
+    // 2. Find the "Home" link inside your dropdown
+    // This targets the main 'Home' link that has the chevron icon
+    const homeLink = document.querySelector('.dropdown > .nav-item');
+
+    if (homeLink) {
+        // 3. First, remove any hardcoded active class so we can set it dynamically
+        homeLink.classList.remove('active');
+
+        // 4. If the user is on the root index, home1.html, or home2.html, light up "Home"
+        if (currentPath === "" || currentPath === "home1.html" || currentPath.includes("home1") || currentPath.includes("home2")) {
+            homeLink.classList.add('active');
+        }
+    }
+});
+document.addEventListener("DOMContentLoaded", function () {
+    // 1. Get the current filename from the browser address bar (e.g., 'home1.html' or 'home2.html')
+    const currentPage = window.location.pathname.split("/").pop();
+
+    // 2. Select all the links inside your dropdown menu
+    const menuLinks = document.querySelectorAll(".main-nav .nav-links .dropdown-menu li a");
+
+    menuLinks.forEach(link => {
+        // Get the href attribute value of each link (e.g., 'home1.html')
+        const linkTarget = link.getAttribute("href");
+
+        // 3. If the current browser page matches the link destination, light it up!
+        if (currentPage === linkTarget) {
+            link.classList.add("true-active");
+        } else {
+            // Ensure any wrong active styles are explicitly stripped away
+            link.classList.remove("true-active");
+        }
+    });
+});
+
+</script>
+<script>
+// Monitor the main document state to keep your dynamic sidebar text synchronized 
+document.addEventListener('click', function(e) {
+    // 1. Check if the user clicked the sidebar RTL button
+    if (e.target && e.target.id === 'v-rtl-btn') {
+        setTimeout(updateSidebarRTLText, 10);
+    }
+    
+    // 2. Check if the user clicked the mobile menu trigger to open the sidebar
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        // Wait a split second for your original script to inject the menu first
+        setTimeout(updateSidebarRTLText, 10);
+    }
+});
+
+/**
+ * Checks the true document direction state and forces 
+ * the sidebar button text to stay accurately in sync.
+ */
+function updateSidebarRTLText() {
+    const sidebarRtlBtn = document.getElementById('v-rtl-btn');
+    const mainRtlToggle = document.getElementById('rtl-toggle');
+    
+    if (!sidebarRtlBtn) return; // Sidebar isn't rendered yet, skip gracefully
+    
+    // Check if the page is currently RTL (either by checking your main toggle state or the HTML tag)
+    const isRTL = document.documentElement.dir === 'rtl' || 
+                  document.body.classList.contains('rtl') || 
+                  (mainRtlToggle && (mainRtlToggle.checked || mainRtlToggle.classList.contains('active')));
+
+    // Dynamic Text Update Layer
+    if (isRTL) {
+        sidebarRtlBtn.textContent = 'LTR';
+    } else {
+        sidebarRtlBtn.textContent = 'RTL';
+    }
+}
+</script>
+<script>
+// A completely independent script to insert the button into your menu dynamically
+document.addEventListener('click', function (e) {
+    // Check if the hamburger menu was clicked
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        
+        // Wait a split second for your main code to generate the HTML
+        setTimeout(() => {
+            const menu = document.getElementById('vault-injected-menu');
+            
+            // If the menu exists and doesn't have the close button yet, inject it!
+            if (menu && !document.getElementById('v-close-btn')) {
+                const closeBtn = document.createElement('button');
+                closeBtn.id = 'v-close-btn';
+                closeBtn.innerHTML = '&times;';
+                
+                // Style it neatly to sit in the top right
+                closeBtn.style.cssText = `
+                    position: absolute;
+                    top: 15px;
+                    right: 20px;
+                    background: none;
+                    border: none;
+                    color: white;
+                    font-size:50px;
+                    cursor: pointer;
+                    line-height: 1;
+                    z-index: 1000;
+                `;
+                
+                // Insert it right at the top of the menu container
+                menu.prepend(closeBtn);
+                
+                /* Your original code automatically binds to this ID once it's created,
+                  but since it was created late, we bind the click action directly here too.
+                */
+                closeBtn.onclick = () => {
+                    menu.classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                };
+            }
+        }, 10); // 10ms execution delay ensures your main script runs first
+    }
+});
+</script>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

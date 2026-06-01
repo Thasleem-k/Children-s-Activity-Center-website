@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr" id="main-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | KidJoy Activity Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script>
+        // --- FAST STRUCTURAL INITIALIZATION ENGINE ---
+        // Reads shared keys instantly before body compiles to prevent light/LTR flashing layouts
+        (function() {
+            const savedTheme = localStorage.getItem('dark-mode');
+            const savedDir = localStorage.getItem('direction');
+            const root = document.documentElement;
+
+            if (savedTheme === 'enabled') {
+                root.setAttribute('data-theme', 'dark');
+            } else {
+                root.setAttribute('data-theme', 'light');
+            }
+
+            if (savedDir === 'rtl') {
+                root.setAttribute('dir', 'rtl');
+            } else {
+                root.setAttribute('dir', 'ltr');
+            }
+        })();
+    </script>
+
+    <style>
+        :root {
+            --bg-page: #f4f7f6;
+            --bg-form: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --input-bg: #f8f9fa;
+            --input-border: #dfe6e9;
+            --accent-gold: #c6a35d;
+            --transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+            --divider-line: #dfe6e9;
+        }
+
+        [data-theme="dark"], body.dark-mode {
+            --bg-page: #121212;
+            --bg-form: #1e1e1e;
+            --text-main: #f5f6fa;
+            --text-muted: #b2bec3;
+            --input-bg: #2d3436;
+            --input-border: #444;
+            --divider-line: #333;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box; /* Completely prevents dimensional jumping or layout shifts */
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            transition: var(--transition);
+            height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .signup-container { 
+            display: flex; 
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Left Side Image Component (Locked Size) */
+        .image-side {
+            flex: 1.1;
+            position: relative;
+            background: url('../plugins/images/image.webp') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            padding: 60px;
+            color: white;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .image-content { position: relative; z-index: 2; width: 100%; }
+        .image-content h1 { font-size: 42px; margin: 0 0 10px 0; color: #fff; }
+        .image-content p { font-size: 18px; margin: 0; opacity: 0.9; font-style: italic; }
+
+        /* Right Side Form Panel (Locked Geometry) */
+        .form-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            background: var(--bg-form);
+            transition: var(--transition);
+        }
+
+        .form-wrapper { 
+            width: 100%; 
+            max-width: 480px; 
+            text-align: center; 
+        }
+
+        /* UI Control Header Layouts */
+        .top-controls { 
+            position: absolute; 
+            top: 25px; 
+            right: 25px; 
+            display: flex; 
+            gap: 12px; 
+            z-index: 10;
+        }
+        .control-btn { 
+            background: transparent; 
+            border: none; 
+            color: var(--text-main); 
+            cursor: pointer; 
+            font-weight: 600; 
+            font-size: 14px; 
+            opacity: 0.7;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 30px;
+        }
+
+        header h2 { font-size: 28px; margin: 0 0 5px 0; color: var(--text-main); }
+        header p { color: var(--text-muted); margin: 0 0 25px 0; }
+
+        /* Social Buttons */
+        .social-links { display: flex; gap: 10px; margin-bottom: 20px; width: 100%; }
+        
+        .s-btn {
+            flex: 1; 
+            padding: 12px; 
+            border-radius: 8px; 
+            border: 1px solid var(--input-border);
+            background: var(--bg-form); 
+            color: var(--text-main); 
+            cursor: pointer;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 8px; 
+            font-size: 14px;
+            transition: var(--transition);
+            height: 45px;
+        }
+        .s-btn:hover { background: var(--input-bg); }
+        .s-btn img { display: block; flex-shrink: 0; }
+
+        .divider { margin: 25px 0; position: relative; border-bottom: 1px solid var(--divider-line); width: 100%; }
+        .divider span { 
+            position: relative; 
+            top: 10px; 
+            background: var(--bg-form); 
+            padding: 0 15px; 
+            color: var(--text-muted); 
+            font-size: 13px; 
+            transition: var(--transition);
+        }
+
+        /* Form Processing Rows (Calculated widths block structural variance) */
+        .input-row { display: flex; gap: 15px; margin-bottom: 0; width: 100%; }
+        .input-group { flex: 1; text-align: left; margin-bottom: 15px; width: 100%; }
+        .input-group label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 14px; color: var(--text-main); }
+        .input-group input {
+            width: 100%; 
+            padding: 12px; 
+            border-radius: 8px;
+            border: 1px solid var(--input-border); 
+            background: var(--input-bg);
+            color: var(--text-main); 
+            font-size: 15px;
+            height: 45px;
+            transition: var(--transition);
+        }
+
+        .password-wrapper { position: relative; width: 100%; }
+        .toggle-password { 
+            position: absolute; 
+            right: 15px; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            cursor: pointer; 
+            color: var(--text-muted); 
+            z-index: 2;
+            width: 16px;
+            text-align: center;
+        }
+
+        .submit-btn {
+            width: 100%; 
+            padding: 15px; 
+            background: var(--accent-gold); 
+            border: none;
+            border-radius: 8px; 
+            color: white; 
+            font-weight: 700; 
+            font-size: 16px; 
+            cursor: pointer; 
+            margin-top: 10px;
+            height: 50px;
+            transition: opacity 0.3s ease;
+        }
+        .submit-btn:hover { opacity: 0.9; }
+
+        .auth-link { color: var(--accent-gold); text-decoration: none; font-weight: 600; }
+
+        /* Brand Logo Design */
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .logo a {
+            text-decoration: none;
+            font-family: 'Arial Black', sans-serif;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #FF5E4D; 
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .logo a i.fa-shapes {
+            color: #9082E6 !important;
+            font-size: 1.1em;
+            margin-right: 5px;
+        }
+
+        .logo a span {
+            color: #C5A059 !important;
+            margin-left: 2px;
+        }
+
+        .logo a span::after {
+            content: ".";
+            color: #C5A059;
+        }
+
+        /* --- IMMUTABLE RESPONSIVE OVERRIDES --- */
+        @media (max-width: 992px) {
+            .image-side { display: none !important; }
+            .form-side { 
+                padding: 60px 20px !important; 
+                flex: 1 !important;
+                width: 100% !important;
+            }
+            .social-links { flex-direction: column !important; gap: 10px !important; }
+            .s-btn { width: 100% !important; }
+            .input-row { flex-direction: column !important; gap: 0 !important; }
+        }
+
+        /* RTL Strict Orientation Anchors */
+        [dir="rtl"] .top-controls { right: auto; left: 25px; }
+        [dir="rtl"] .input-group { text-align: right; }
+        [dir="rtl"] .toggle-password { right: auto; left: 15px; }
+        [dir="rtl"] .logo a i.fa-shapes { margin-right: 0; margin-left: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="signup-container">
+        <div class="image-side">
+            <div class="overlay"></div>
+            <div class="image-content">
+                <h1>Fueling young imaginations.</h1>
+                <p>Join our community of happy parents and curious kids.</p>
+            </div>
+        </div>
+
+        <div class="form-side">
+            <div class="top-controls">
+                <button id="rtl-toggle" class="control-btn"><span class="ltr-text">RTL</span><span class="rtl-text" style="display:none;">LTR</span></button>
+                <button id="theme-toggle" class="control-btn"><i class="fas fa-moon"></i></button>
+            </div>
+
+            <div class="form-wrapper">
+                <div class="logo">
+                    <a href="home1.html">
+                        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+                    </a>
+                </div>
+
+                <header>
+                    <h2>Create Account</h2>
+                    <p>Enter your details to get started.</p>
+                </header>
+
+                <div class="social-links">
+                    <button class="s-btn" onclick="window.location.href='https://accounts.google.com'"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" width="16" alt="Google"> Google</button>
+                    <button class="s-btn" onclick="window.location.href='https://facebook.com'"><i class="fab fa-facebook" style="color: #1877F2;"></i> Facebook</button>
+                    <button class="s-btn" onclick="window.location.href='https://appleid.apple.com'"><i class="fab fa-apple"></i> Apple</button>
+                </div>
+
+                <div class="divider"><span>or use email</span></div>
+
+                <form id="signupForm">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>First Name</label>
+                            <input type="text" placeholder="John" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Last Name</label>
+                            <input type="text" placeholder="Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="parent@example.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" placeholder="Create password" required>
+                            <i class="fas fa-eye toggle-password" data-target="password"></i>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirm_password" placeholder="Repeat password" required>
+                            <i class="fas fa-eye toggle-password" data-target="confirm_password"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Create Account</button>
+                </form>
+
+                <p style="margin-top: 20px; font-size: 14px; margin-bottom: 0;">
+                    Already have an account? <a href="login.html" class="auth-link">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const html = document.documentElement;
+        const body = document.body;
+        const themeBtn = document.getElementById('theme-toggle');
+        const rtlBtn = document.getElementById('rtl-toggle');
+
+        // --- 1. SET STRUCTURAL STATE ON RUNTIME PARSE ---
+        const darkModeSetting = localStorage.getItem('dark-mode');
+        const rtlLayoutSetting = localStorage.getItem('direction');
+
+        if (darkModeSetting === 'enabled') {
+            body.classList.add('dark-mode');
+            html.setAttribute('data-theme', 'dark');
+            if (themeBtn && themeBtn.querySelector('i')) {
+                themeBtn.querySelector('i').className = 'fas fa-sun';
+            }
+        } else {
+            body.classList.remove('dark-mode');
+            html.setAttribute('data-theme', 'light');
+            if (themeBtn && themeBtn.querySelector('i')) {
+                themeBtn.querySelector('i').className = 'fas fa-moon';
+            }
+        }
+
+        if (rtlLayoutSetting === 'rtl') {
+            body.classList.add('rtl-mode');
+            html.setAttribute('dir', 'rtl');
+            updateRtlButtonText(true);
+        } else {
+            body.classList.remove('rtl-mode');
+            html.setAttribute('dir', 'ltr');
+            updateRtlButtonText(false);
+        }
+
+        // --- 2. THEME ACTION ---
+        if (themeBtn) {
+            themeBtn.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                const icon = themeBtn.querySelector('i');
+                
+                if (body.classList.contains('dark-mode')) {
+                    html.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('dark-mode', 'enabled');
+                    if (icon) icon.className = 'fas fa-sun';
+                } else {
+                    html.setAttribute('data-theme', 'light');
+                    localStorage.setItem('dark-mode', 'disabled');
+                    if (icon) icon.className = 'fas fa-moon';
+                }
+            });
+        }
+
+        // --- 3. RTL ACTION ---
+        if (rtlBtn) {
+            rtlBtn.addEventListener('click', () => {
+                body.classList.toggle('rtl-mode');
+                
+                if (body.classList.contains('rtl-mode')) {
+                    html.setAttribute('dir', 'rtl');
+                    localStorage.setItem('direction', 'rtl');
+                    updateRtlButtonText(true);
+                } else {
+                    html.setAttribute('dir', 'ltr');
+                    localStorage.setItem('direction', 'ltr');
+                    updateRtlButtonText(false);
+                }
+            });
+        }
+
+        function updateRtlButtonText(isRtl) {
+            if (!rtlBtn) return;
+            const ltrText = rtlBtn.querySelector('.ltr-text');
+            const rtlText = rtlBtn.querySelector('.rtl-text');
+            
+            if (ltrText && rtlText) {
+                if (isRtl) {
+                    ltrText.style.display = 'none';
+                    rtlText.style.display = 'inline';
+                } else {
+                    ltrText.style.display = 'inline';
+                    rtlText.style.display = 'none';
+                }
+            } else {
+                rtlBtn.textContent = isRtl ? 'LTR' : 'RTL';
+            }
+        }
+
+        // Password Input Visibility Processing
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.classList.replace('fa-eye', 'fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    this.classList.replace('fa-eye-slash', 'fa-eye');
+                }
+            });
+        });
+
+        // Submit Form Rule Check
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            if (document.getElementById('password').value !== document.getElementById('confirm_password').value) {
+                e.preventDefault();
+                alert("Passwords do not match!");
+            }
+        });
+    </script>
+</body>
+</html>

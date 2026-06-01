@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidJoy | Children's Activity Center - Music, Art & Sports</title>
+    <link rel="icon" href="../assets/images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <style>
+        /* Place this under your gallery mobile overrides in the <head> style block */
+    @media screen and (max-width: 768px) {
+        
+        /* 1. Unshackle the roadmap container width */
+        .roadmap-section .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-left: 12px !important;  /* Keeps outer spacing perfectly uniform across the whole site */
+            padding-right: 12px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 2. Transition the side-by-side step grid into a clean vertical stack */
+        .roadmap-section .roadmap-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 20px !important; /* Visual spacing between step 01, 02, and 03 */
+            box-sizing: border-box !important;
+        }
+
+        /* 3. Force each journey card to stretch wide to the mobile safety margin */
+        .roadmap-section .roadmap-card {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 100% !important;
+            padding: 35px 24px !important; /* Balanced internal reading room */
+            text-align: center !important;  /* Centers your step text beautifully */
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important; /* Keeps icons, headers, and paragraphs centered together */
+        }
+
+        /* 4. Ensure step-icon circles (01, 02, 03) don't deform on small viewports */
+        .roadmap-section .step-icon {
+            margin: 0 auto 15px auto !important; /* Centers the step badge and adds clean bottom breathing room */
+        }
+    }
+    /* Place this under your roadmap mobile overrides in the <head> style block */
+    @media screen and (max-width: 768px) {
+        
+        /* 1. Expand the global container layout to the outer margins */
+        .h2-programs-section .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-left: 12px !important;  /* Uniform edge spacing to align with other sections */
+            padding-right: 12px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 2. Rescale the horizontal row into a beautifully stacked column display */
+        .h2-programs-section .program-display-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 20px !important; /* Visual spacing between stacked cards */
+            box-sizing: border-box !important;
+        }
+
+        /* 3. Force each activity hub card to expand to full mobile width */
+        .h2-programs-section .program-card {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 100% !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important; /* Stack image above description text */
+            overflow: hidden !important;       /* Keeps rounded borders clean if your cards have them */
+        }
+
+        /* 4. Keep card imagery beautifully responsive and proportional */
+        .h2-programs-section .program-img {
+            width: 100% !important;
+            max-width: 100% !important;
+            position: relative !important;
+        }
+
+        .h2-programs-section .program-img img {
+            width: 100% !important;
+            height: auto !important;          /* Prevents image squishing or distortion */
+            display: block !important;
+            object-fit: cover !important;
+        }
+
+        /* 5. Refine text block parameters inside your cards for mobile reading */
+        .h2-programs-section .program-info {
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 24px 20px !important;    /* Internal breathing room around text on mobile */
+            text-align: center !important;    /* Centers headers and descriptions uniformly */
+        }
+    }
+    /* Place this under your activity hub mobile overrides in the <head> style block */
+    @media screen and (max-width: 768px) {
+        
+        /* 1. Force the safety container block to open up completely */
+        .h2-safety-section .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-left: 12px !important;  /* Uniform side spacing matching the rest of the site */
+            padding-right: 12px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 2. Reset the main box container wrapper */
+        .h2-safety-section .safety-box {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 40px 24px !important; /* Balanced mobile internal padding */
+            box-sizing: border-box !important;
+        }
+
+        /* 3. Center align the main text contents */
+        .h2-safety-section .safety-content {
+            width: 100% !important;
+            text-align: center !important;
+        }
+
+        .h2-safety-section .safety-content h2 {
+            font-size: 28px !important;    /* Clean, legible mobile header size */
+            line-height: 1.3 !important;
+            margin-bottom: 15px !important;
+        }
+
+        /* 4. Turn side-by-side badges into a beautifully organized stack */
+        .h2-safety-section .safety-badges {
+            display: flex !important;
+            flex-direction: column !important; /* Stack items vertically */
+            align-items: center !important;    /* Center them together */
+            gap: 12px !important;              /* Clean layout separation between individual badges */
+            margin-top: 25px !important;
+            width: 100% !important;
+        }
+
+        /* 5. Make sure individual badge items render cleanly */
+        .h2-safety-section .safety-badges div {
+            width: 100% !important;
+            max-width: 280px !important;       /* Limits width so it stays compact and neat */
+            text-align: center !important;
+            padding: 10px 15px !important;
+            box-sizing: border-box !important;
+            display: inline-block !important;
+        }
+    }
+    /* Forces the social icons into a single, beautifully spaced horizontal line */
+.brand-col .social-links {
+    display: flex !important;
+    flex-direction: row !important; /* Explicitly forces horizontal alignment */
+    flex-wrap: nowrap !important;   /* Prevents wrapping to a new line on small screens */
+    justify-content: center;       /* Centers the icons globally on mobile */
+    align-items: center;
+    gap: 35px;                     /* Creates that wide, clean gap from the sample image */
+    margin-top: 25px;              /* Adds some clean separation from the paragraph above */
+    width: 100%;
+}
+
+/* Styles the individual icons to look like the minimal gold design */
+.brand-col .social-links a {
+    display: inline-flex !important;
+    color: #c4a068;                /* Elegant gold color matching your reference */
+    font-size: 22px;               /* Matches the visual scale of the reference image */
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Smooth mobile tap/hover state */
+.brand-col .social-links a:active,
+.brand-col .social-links a:hover {
+    opacity: 0.8;
+    transform: scale(1.1);
+}
+/* Place this under your student profiles mobile overrides in the <head> style block */
+    @media screen and (max-width: 768px) {
+        
+        /* 1. Open up the outer section container limits */
+        .h2-dashboard-preview .container.h2-grid {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-left: 12px !important;  /* Uniform site-wide edge safety alignment spacing */
+            padding-right: 12px !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important; /* Stacks image on top, feature text on bottom */
+            align-items: center !important;
+            gap: 30px !important;             /* Balanced spacing between mockup and text block */
+        }
+
+        /* 2. Standardize layout boundaries for the dashboard mockup image wrapper */
+        .h2-dashboard-preview .h2-dashboard-visual {
+            width: 100% !important;
+            max-width: 100% !important;
+            display: flex !important;
+            justify-content: center !important;
+        }
+
+        .h2-dashboard-preview .dashboard-mockup {
+            width: 100% !important;
+            max-width: 480px !important;       /* Prevents mockup image from inflating too large on tablets */
+        }
+
+        .h2-dashboard-preview .dashboard-mockup img {
+            width: 100% !important;
+            height: auto !important;          /* Keeps asset aspect ratios perfectly proportional */
+            display: block !important;
+        }
+
+        /* 3. Convert typography configurations into central column balances */
+        .h2-dashboard-preview .h2-dashboard-text {
+            width: 100% !important;
+            max-width: 100% !important;
+            text-align: center !important;    /* Centers title headers and buttons for scannability */
+            padding: 0 5px !important;
+            box-sizing: border-box !important;
+        }
+
+        .h2-dashboard-preview .section-title {
+            font-size: 28px !important;       /* Clean line-wrapping mobile header scale */
+            line-height: 1.3 !important;
+            margin-bottom: 25px !important;
+        }
+
+        /* 4. Align feature checklist blocks for easy left-to-right mobile reading */
+        .h2-dashboard-preview .dashboard-features {
+            text-align: left !important;      /* Keeps the bullet item lines crisp and easy to scan */
+            display: inline-block !important; /* Contracts container box so it positions cleanly within parent centering */
+            width: 100% !important;
+            max-width: 440px !important;      /* Keeps lines dense and visually grouped */
+            padding: 0 !important;
+            margin: 0 auto 25px auto !important;
+            list-style: none !important;
+        }
+
+        .h2-dashboard-preview .dashboard-features li {
+            font-size: 15px !important;
+            line-height: 1.5 !important;
+            margin-bottom: 12px !important;   /* Breathable room between different rows */
+            display: flex !important;
+            align-items: flex-start !important; /* Keeps custom FontAwesome check circles aligned with first word */
+            gap: 10px !important;             /* Spacing between the icon element and text string */
+        }
+
+        .h2-dashboard-preview .dashboard-features li i {
+            margin-top: 3px !important;       /* Precise visual micro-alignment adjustment */
+            font-size: 16px !important;
+        }
+
+        /* 5. Stretch or adapt action button parameters */
+        .h2-dashboard-preview .signup-cta1 {
+            display: inline-block !important;
+            width: 100% !important;
+            max-width: 280px !important;      /* Comfortable interactive screen-tap target */
+            padding: 14px 20px !important;
+            text-align: center !important;
+            box-sizing: border-box !important;
+        }
+    }
+    /* Place this under your dashboard preview mobile overrides in the <head> style block */
+    @media screen and (max-width: 768px) {
+        
+        /* 1. Open up the app section container limits and break the desktop grid */
+        .h2-app-section .container.h2-app-grid {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-left: 12px !important;  /* Uniform site-wide edge safety spacing */
+            padding-right: 12px !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important; /* Stacks image on top, app description on bottom */
+            align-items: center !important;
+            gap: 25px !important;             /* Balanced spacing between phone mockup and text copy */
+        }
+
+        /* 2. Scale and safely constrain the mobile app mockup graphics */
+        .h2-app-section .app-image {
+            width: 100% !important;
+            max-width: 260px !important;       /* Keeps the phone asset looking natural instead of blowing up full-width */
+            display: flex !important;
+            justify-content: center !important;
+        }
+
+        .h2-app-section .app-image img {
+            width: 100% !important;
+            height: auto !important;          /* Protects aspect ratios from distorting or squishing */
+            display: block !important;
+        }
+
+        /* 3. Convert text area into a clean, balanced column */
+        .h2-app-section .app-text {
+            width: 100% !important;
+            max-width: 100% !important;
+            text-align: center !important;    /* Clean typography centering for fast mobile tracking */
+            padding: 0 10px !important;
+            box-sizing: border-box !important;
+        }
+
+        .h2-app-section .section-title {
+            font-size: 28px !important;       /* Consistent typography scale */
+            line-height: 1.3 !important;
+            margin-bottom: 12px !important;
+        }
+
+        .h2-app-section .app-text p {
+            font-size: 15px !important;
+            line-height: 1.5 !important;
+            margin-bottom: 25px !important;
+            color: #555555;                   /* High contrast text reading parameter */
+        }
+
+        /* 4. Convert side-by-side app store links into a stacked layout button set */
+        .h2-app-section .app-buttons {
+            display: flex !important;
+            flex-direction: column !important; /* Forces vertical button arrangement */
+            width: 100% !important;
+            max-width: 280px !important;      /* Optimal phone screen interactive width */
+            margin: 0 auto !important;         /* Perfectly centers the action column */
+            gap: 12px !important;             /* Distinct interactive tap gap to prevent double clicks */
+        }
+
+        /* 5. Transform standard inline links into proper touch buttons */
+        .h2-app-section .app-btn {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100% !important;
+            padding: 14px 20px !important;    /* Comfortable finger tap height target */
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            border-radius: 12px !important;
+            box-sizing: border-box !important;
+            margin: 0 !important;
+        }
+
+        /* Add comfortable space beside app ecosystem font icons */
+        .h2-app-section .app-btn i {
+            font-size: 18px !important;
+            margin-right: 10px !important;    
+            margin-top: -2px !important;      /* Perfect alignment with the text baseline */
+        }
+    }
+    /* 2. Scale up the mobile app mockup graphics safely */
+        .h2-app-section .app-image {
+            width: 100% !important;
+            max-width: 340px !important; /* Increased from 260px for a larger, clearer look */
+            display: flex !important;
+            justify-content: center !important;
+            margin: 0 auto !important;
+        }
+
+        .h2-app-section .app-image img {
+            width: 1000px !important;
+            height: auto !important;    /* Keeps the aspect ratio perfectly sharp */
+            display: block !important;
+        }
+        /* --- Desktop App Section Image Scale Up --- */
+@media screen and (min-width: 769px) {
+    
+    /* 1. Expand the width limit of the image column container */
+    .h2-app-section .app-image {
+        width: 100% !important;
+        max-width: 420px !important; /* Scaled up from desktop default to make it look bold */
+        margin: 0 auto !important;    /* Keeps it centered within its column space */
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    /* 2. Force the graphic to occupy the expanded container space cleanly */
+    .h2-app-section .app-image img {
+        width: 650px !important;
+        height: auto !important;     /* Restores crisp pixel ratios */
+        display: block !important;
+        transition: transform 0.3s ease !important; /* Smooth transition for micro-interactions */
+    }
+
+    /* Optional: Elegant hover depth effect for desktop browsers */
+    .h2-app-section .app-image img:hover {
+        transform: translateY(-5px) !important;
+    }
+
+    /* 3. Ensure the text side remains perfectly centered with the larger image */
+    .h2-app-section .container.h2-app-grid {
+        align-items: center !important; 
+    }
+}
+@media screen and (max-width: 768px) {
+    
+    /* 1. Reset section container padding for a clean mobile fit */
+    .h2-dashboard-preview {
+        padding: 50px 20px !important; /* Side breathing space */
+        background-color: #f8f9fa !important;
+    }
+
+    /* 2. Tighten the heading text */
+    .h2-dashboard-preview .section-title {
+        font-size: 24px !important;
+        line-height: 1.3 !important;
+        margin-bottom: 25px !important;
+        text-align: left !important;
+    }
+
+    /* 3. Align the feature list perfectly */
+    .h2-dashboard-preview .dashboard-features {
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 0 30px 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 18px !important; /* Creates equal, clean space between list items */
+    }
+
+    .h2-dashboard-preview .dashboard-features li {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+        font-size: 15px !important;
+        color: #495057 !important;
+        line-height: 1.5 !important;
+    }
+
+    /* Keep icons aligned and professional */
+    .h2-dashboard-preview .dashboard-features li i {
+        color: #6c5ce7 !important;
+        margin-top: 4px !important;
+        min-width: 20px !important;
+    }
+
+    /* 4. Fix the Dashboard CTA button */
+    .h2-dashboard-preview .signup-cta1 {
+        display: block !important;
+        width: 100% !important;
+        max-width: 300px !important;
+        margin: 0 auto !important;
+        text-align: center !important;
+        padding: 16px !important;
+        border-radius: 12px !important;
+        background-color: #6c5ce7 !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        box-shadow: 0 4px 10px rgba(108, 92, 231, 0.2) !important;
+    }
+}
+/* Increase the container and image size on desktop */
+@media screen and (min-width: 769px) {
+    .h2-dashboard-visual {
+        flex: 1.5 !important; /* Makes the image area take up more space relative to text */
+    }
+    
+    .dashboard-mockup img {
+        width: 100% !important;
+        max-width: 600px !important; /* Increase this value to make the image physically larger */
+        height: auto !important;
+        display: block !important;
+        margin: 0 auto !important;
+    }
+}
+    </style>
+</head>
+<body>
+
+   <header class="header">
+    <div class="container nav-flex-container">
+        
+        <div class="logo">
+    <a href="home1.html">
+        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+    </a>
+</div>
+
+        <nav class="main-nav">
+            <ul class="nav-links">
+                <li class="dropdown">
+    <a href="#" class="nav-item active">Home <i class="fas fa-chevron-down"></i></a>
+    <ul class="dropdown-menu">
+        <li><a href="home1.html" class="active-sub">Home-1</a></li>
+        <li><a href="home2.html">Home-2</a></li>
+    </ul>
+</li>
+                <li><a href="about.html" class="nav-item">About</a></li>
+                <li><a href="services.html" class="nav-item">Services</a></li>
+                <li><a href="blog.html" class="nav-item">Blog</a></li>
+                <li><a href="contact.html" class="nav-item">Contact</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-item">Dashboard <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="admin.html">Admin Dashboard</a></li>
+                        <li><a href="user.html">User Dashboard</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-right">
+    <div class="utility-icons">
+        <button id="theme-toggle" class="icon-btn" title="Toggle Dark/Light Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+        
+<button type="button" class="btn btn-primary" id="rtl-toggle">
+  <span class="ltr-text"> RTL</span>
+  <span class="rtl-text" style="display:none;"> LTR</span>
+</button>       
+ <button id="menu-open" class="icon-btn mobile-only-btn" title="Open Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div class="auth-buttons">
+        <a href="login.html" class="login-text">Login</a>
+        <!-- Add this to your navbar links -->
+<a href="enroll.html" class="nav-enroll-btn">Enroll</a>
+    </div>
+</div>
+    </div>
+</header>
+<!-- Premium Learning Section - Cinematic Style -->
+<section class="h2-premium-hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(../plugins/images/image6.webp);">
+    <div class="container">
+        <div class="h2-premium-content">
+            
+            <!-- Badge from your original code -->
+            <div class="h2-experience-pill">
+                <span class="gold-text">10+</span> Years of Excellence
+            </div>
+
+            <span class="section-subtitle gold-text">Premium Learning Track</span>
+            
+            <h1 class="h2-premium-title">
+                Growing Talent Through <span class="gold-text">Creative Play</span> <br> 
+            </h1>
+
+            <p class="h2-premium-description">
+                We provide a dedicated academy for music, art, and sports, focusing on <br>
+                small group mentorship and professional development.
+            </p>
+
+            <div class="h2-premium-btns">
+                <a href="sign up.html" class="btn-gold-solid">Enroll Today</a>
+                <a href="#" class="btn-gold-outline">View Schedule</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="roadmap-section gray-bg">
+    <div class="container">
+        <div class="text-center mb-50">
+            <h2 class="section-title">The <span>KidJoy</span> Journey</h2>
+            <p>A professional three-step process for every student.</p>
+        </div>
+        <div class="roadmap-grid">
+            <div class="roadmap-card">
+                <div class="step-icon">01</div>
+                <h3>Discovery Phase</h3>
+                <p>Testing different instruments and sports to find your child's passion.</p>
+            </div>
+            <div class="roadmap-card">
+                <div class="step-icon">02</div>
+                <h3>Mastery Training</h3>
+                <p>Dedicated weekly training with certified professional mentors.</p>
+            </div>
+            <div class="roadmap-card">
+                <div class="step-icon">03</div>
+                <h3>Showcase</h3>
+                <p>Building confidence through quarterly recitals and tournaments.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="h2-stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <i class="fas fa-user-graduate"></i>
+                <h2 class="counter">1,200+</h2>
+                <p>Active Students</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h2 class="counter">45+</h2>
+                <p>Certified Mentors</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-award"></i>
+                <h2 class="counter">150+</h2>
+                <p>Awards Won</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-smile-beam"></i>
+                <h2 class="counter">100%</h2>
+                <p>Happy Parents</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="h2-programs-section">
+    <div class="container">
+        <div class="text-center mb-50">
+            <h2 class="section-title">Explore Our <span>Activity</span> Hub</h2>
+            <p>Tailored programs designed to spark curiosity and physical growth.</p>
+        </div>
+        <div class="program-display-grid">
+            <div class="program-card">
+                <div class="program-img">
+                    <img src="../plugins/images/image7.webp" alt="Music Academy">
+                    <div class="program-tag">Music</div>
+                </div>
+                <div class="program-info">
+                    <h3>Rhythm & Theory</h3>
+                    <p>From piano basics to violin mastery, led by certified conductors.</p>
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-img">
+                    <img src="../plugins/images/image8.webp" alt="Art Studio">
+                    <div class="program-tag">Art</div>
+                </div>
+                <div class="program-info">
+                    <h3>Creative Canvas</h3>
+                    <p>Exploring sculpture, water-colors, and digital sketching for kids.</p>
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-img">
+                    <img src="../plugins/images/image9.webp" alt="Junior Sports">
+                    <div class="program-tag">Sports</div>
+                </div>
+                <div class="program-info">
+                    <h3>Junior Leagues</h3>
+                    <p>Professional coaching in football, basketball, and track events.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="h2-dashboard-preview gray-bg">
+    <div class="container h2-grid">
+        <div class="h2-dashboard-visual">
+            <div class="dashboard-mockup">
+                <img src="../plugins/images/image10.webp" alt="Parent Dashboard Mockup">
+            </div>
+        </div>
+        <div class="h2-dashboard-text">
+            <h2 class="section-title">Manage Everything via <span>Parent Portal</span></h2>
+            <ul class="dashboard-features">
+                <li><i class="fas fa-check-circle"></i> <strong>Quick Registration:</strong> Enroll in classes in 2 clicks.</li>
+                <li><i class="fas fa-file-signature"></i> <strong>Digital Waivers:</strong> Sign safety documents instantly.</li>
+                <li><i class="fas fa-calendar-alt"></i> <strong>Live Schedules:</strong> Real-time updates on session timings.</li>
+                <li><i class="fas fa-credit-card"></i> <strong>Secure Payments:</strong> Pay fees safely through the portal.</li>
+            </ul>
+            <a href="user.html" class="signup-cta1">Go to Dashboard</a>
+        </div>
+    </div>
+</section>
+
+<section class="h2-safety-section">
+    <div class="container">
+        <div class="safety-box">
+            <div class="safety-content">
+                <h2>Safe. Secure. <span>Nurturing.</span></h2>
+                <p>Your child’s safety is our #1 priority. Every mentor is background-checked and our facility features 24/7 monitoring.</p>
+                <div class="safety-badges">
+                    <div><i class="fas fa-shield-alt"></i> CCTV Monitored</div>
+                    <div><i class="fas fa-user-check"></i> Verified Staff</div>
+                    <div><i class="fas fa-first-aid"></i> Certified First-Aid</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="h2-app-section">
+    <div class="container h2-app-grid">
+        <div class="app-image">
+            <img src="../plugins/images/image11.webp" alt="Mobile App">
+        </div>
+        <div class="app-text">
+            <h2 class="section-title">Academy in your <span>Pocket</span></h2>
+            <p>Download the KidJoy App to manage class schedules, track your child's progress, and receive instant notifications about upcoming recitals or games.</p>
+            <div class="app-buttons">
+                <a href="#" class="app-btn"><i class="fab fa-apple"></i> App Store</a>
+                <a href="#" class="app-btn"><i class="fab fa-google-play"></i> Play Store</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer-section">
+    <div class="container footer-grid">
+        
+        <div class="footer-col brand-col">
+            <div class="logo">
+                <a href="home1.html">
+                    <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+                </a>
+            </div>
+            <p>Empowering children through creativity and movement. Our centers provide a safe, joyful space for Music, Art, and Sports.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="about.html">About Our Center</a></li>
+                <li><a href="services.html">Activity Programs</a></li>
+                <li><a href="blog.html">Latest News</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Parent Portal</h4>
+            <ul class="footer-links">
+                <li><a href="user.html">Member Dashboard</a></li>
+                <li><a href="sign up.html">Register a Child</a></li>
+                <li><a href="login.html">Sign Digital Waiver</a></li>
+                <li><a href="#">Payment History</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Newsletter</h4>
+            <p>Get activity ideas and schedule updates in your inbox.</p>
+            <form class="footer-subscribe">
+                <input type="email" placeholder="Email Address">
+                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>&copy; 2026 KidJoy Activity Center. All rights reserved.</p>
+            <div class="bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script>
+    // 1. Instantly check and apply the saved preference on page load
+    if (localStorage.getItem('direction') === 'rtl') {
+        document.body.classList.add('rtl-mode');
+        document.documentElement.setAttribute('dir', 'rtl');
+        
+        // Handle button text visibility if the element exists yet
+        const rtlToggle = document.getElementById('rtl-toggle');
+        if (rtlToggle) {
+            rtlToggle.querySelector('.ltr-text').style.display = 'none';
+            rtlToggle.querySelector('.rtl-text').style.display = 'inline';
+        }
+    }
+
+    // 2. Listen for clicks to toggle the mode and save the new state
+    document.getElementById('rtl-toggle').addEventListener('click', function() {
+        document.body.classList.toggle('rtl-mode');
+        
+        const ltrText = this.querySelector('.ltr-text');
+        const rtlText = this.querySelector('.rtl-text');
+
+        if (document.body.classList.contains('rtl-mode')) {
+            document.documentElement.setAttribute('dir', 'rtl');
+            localStorage.setItem('direction', 'rtl'); // Saves state to browser
+            
+            if (ltrText && rtlText) {
+                ltrText.style.display = 'none';
+                rtlText.style.display = 'inline';
+            }
+        } else {
+            document.documentElement.setAttribute('dir', 'ltr');
+            localStorage.setItem('direction', 'ltr'); // Saves state to browser
+            
+            if (ltrText && rtlText) {
+                ltrText.style.display = 'inline';
+                rtlText.style.display = 'none';
+            }
+        }
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const themeBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    // 1. Check for saved user preference on load
+    const darkMode = localStorage.getItem('dark-mode');
+    if (darkMode === 'enabled') {
+        body.classList.add('dark-mode');
+        themeBtn.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+    }
+
+    // 2. Toggle Logic
+    themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        
+        const icon = themeBtn.querySelector('i');
+        if (body.classList.contains('dark-mode')) {
+            localStorage.setItem('dark-mode', 'enabled');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            localStorage.setItem('dark-mode', 'disabled');
+            icon.classList.replace('fa-sun', 'fa-moon');
+        }
+    });
+});
+</script>
+ <script>
+    document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        e.preventDefault();
+        
+        if (!document.getElementById('vault-injected-menu')) {
+            const menuHTML = `
+                <div id="vault-injected-menu" class="v-sidebar">
+                     <div class="logo">
+    <a href="home1.html">
+        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+    </a>
+</div>
+                    <ul class="v-nav">
+                        <li class="v-has-drop">
+                            <a href="#" class="v-trigger">Home <i class="fas fa-chevron-down"></i></a>
+                            <ul class="v-sub">
+                                <li><a href="home1.html">Home 1</a></li>
+                                <li><a href="home2.html">Home 2</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li class="v-has-drop">
+    <a href="#" class="v-trigger">Dashboard <i class="fas fa-chevron-down"></i></a>
+    <ul class="v-sub">
+        <!-- Swapped these to match correctly -->
+        <li><a href="user.html">User</a></li> 
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+</li>
+                    </ul>
+                    <div class="v-footer">
+                        <div class="v-btns">
+                            <a href="login.html" class="v-login">Login</a>
+                            <a href="enroll.html" class="nav-enroll-btn">Enroll</a>
+                        </div>
+                        <div class="v-utils">
+                            <button class="v-box" id="v-dark-btn">🌙</button>
+                            <button class="v-box" id="v-rtl-btn">RTL</button>
+                        </div>
+                    </div>
+                </div>`;
+            document.body.insertAdjacentHTML('beforeend', menuHTML);
+            
+            // --- FIXED LOGIC START ---
+
+            // 1. Dark Mode Toggle (Connects to your main theme-toggle)
+            document.getElementById('v-dark-btn').onclick = () => {
+                document.getElementById('theme-toggle').click();
+            };
+
+            // 2. RTL Toggle (Connects to your main rtl-toggle)
+            document.getElementById('v-rtl-btn').onclick = () => {
+                document.getElementById('rtl-toggle').click();
+            };
+
+            // --- FIXED LOGIC END ---
+
+            document.querySelectorAll('.v-trigger').forEach(btn => {
+                btn.onclick = (event) => {
+                    event.preventDefault();
+                    btn.parentElement.classList.toggle('active');
+                };
+            });
+
+            document.getElementById('v-close-btn').onclick = () => {
+                document.getElementById('vault-injected-menu').classList.remove('open');
+                document.body.style.overflow = 'auto';
+            };
+        }
+
+        const menu = document.getElementById('vault-injected-menu');
+        menu.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+});
+</script>
+<script>
+  // This waits for your menu to be injected, then finds the active link
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+      setTimeout(() => {
+        const currentPage = window.location.pathname.split("/").pop() || "index.html";
+        const activeLink = document.querySelector(`#vault-injected-menu a[href="${currentPage}"]`);
+        if (activeLink) {
+          activeLink.style.color = "#ff6b6b";
+          activeLink.style.fontWeight = "bold";
+        }
+      }, 10); // Small delay to ensure the menu is in the DOM
+    }
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    // 1. Get the current filename from the browser address bar (e.g., 'home1.html' or 'home2.html')
+    const currentPage = window.location.pathname.split("/").pop();
+
+    // 2. Select all the links inside your dropdown menu
+    const menuLinks = document.querySelectorAll(".main-nav .nav-links .dropdown-menu li a");
+
+    menuLinks.forEach(link => {
+        // Get the href attribute value of each link (e.g., 'home1.html')
+        const linkTarget = link.getAttribute("href");
+
+        // 3. If the current browser page matches the link destination, light it up!
+        if (currentPage === linkTarget) {
+            link.classList.add("true-active");
+        } else {
+            // Ensure any wrong active styles are explicitly stripped away
+            link.classList.remove("true-active");
+        }
+    });
+});
+</script>
+<script>
+// Monitor the main document state to keep your dynamic sidebar text synchronized 
+document.addEventListener('click', function(e) {
+    // 1. Check if the user clicked the sidebar RTL button
+    if (e.target && e.target.id === 'v-rtl-btn') {
+        setTimeout(updateSidebarRTLText, 10);
+    }
+    
+    // 2. Check if the user clicked the mobile menu trigger to open the sidebar
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        // Wait a split second for your original script to inject the menu first
+        setTimeout(updateSidebarRTLText, 10);
+    }
+});
+
+/**
+ * Checks the true document direction state and forces 
+ * the sidebar button text to stay accurately in sync.
+ */
+function updateSidebarRTLText() {
+    const sidebarRtlBtn = document.getElementById('v-rtl-btn');
+    const mainRtlToggle = document.getElementById('rtl-toggle');
+    
+    if (!sidebarRtlBtn) return; // Sidebar isn't rendered yet, skip gracefully
+    
+    // Check if the page is currently RTL (either by checking your main toggle state or the HTML tag)
+    const isRTL = document.documentElement.dir === 'rtl' || 
+                  document.body.classList.contains('rtl') || 
+                  (mainRtlToggle && (mainRtlToggle.checked || mainRtlToggle.classList.contains('active')));
+
+    // Dynamic Text Update Layer
+    if (isRTL) {
+        sidebarRtlBtn.textContent = 'LTR';
+    } else {
+        sidebarRtlBtn.textContent = 'RTL';
+    }
+}
+</script>
+<script>
+// A completely independent script to insert the button into your menu dynamically
+document.addEventListener('click', function (e) {
+    // Check if the hamburger menu was clicked
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        
+        // Wait a split second for your main code to generate the HTML
+        setTimeout(() => {
+            const menu = document.getElementById('vault-injected-menu');
+            
+            // If the menu exists and doesn't have the close button yet, inject it!
+            if (menu && !document.getElementById('v-close-btn')) {
+                const closeBtn = document.createElement('button');
+                closeBtn.id = 'v-close-btn';
+                closeBtn.innerHTML = '&times;';
+                
+                // Style it neatly to sit in the top right
+                closeBtn.style.cssText = `
+                    position: absolute;
+                    top: 15px;
+                    right: 20px;
+                    background: none;
+                    border: none;
+                    color: white;
+                    font-size:50px;
+                    cursor: pointer;
+                    line-height: 1;
+                    z-index: 1000;
+                `;
+                
+                // Insert it right at the top of the menu container
+                menu.prepend(closeBtn);
+                
+                /* Your original code automatically binds to this ID once it's created,
+                  but since it was created late, we bind the click action directly here too.
+                */
+                closeBtn.onclick = () => {
+                    menu.classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                };
+            }
+        }, 10); // 10ms execution delay ensures your main script runs first
+    }
+});
+</script>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

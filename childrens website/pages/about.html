@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidJoy | Children's Activity Center - Music, Art & Sports</title>
+    <link rel="icon" href="../assets/images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <style>
+        /* Place this under your safety mobile overrides in the <head> style block */
+    @media screen and (max-width: 768px) {
+        
+        /* 1. Open up the container width completely for the about values area */
+        .about-values-area .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-left: 12px !important;  /* Perfectly uniform side safety margins */
+            padding-right: 12px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 2. Unbind the horizontal grid layout and line the cards up vertically */
+        .about-values-area .values-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 20px !important; /* Visual breathing room between the stacked cards */
+            box-sizing: border-box !important;
+        }
+
+        /* 3. Force Mission and Vision cards to expand to full mobile grid width */
+        .about-values-area .value-card {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 100% !important;
+            padding: 40px 24px !important; /* Generous text spacing inside the cards */
+            text-align: center !important;  /* Centers the icons and headers cleanly */
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important; /* Keeps icon, title, and description aligned center */
+        }
+
+        /* 4. Ensure fontawesome icons stay perfectly balanced above titles */
+        .about-values-area .value-card i {
+            margin-bottom: 15px !important;
+            font-size: 32px !important;     /* Ensures icons look sharp and deliberate */
+        }
+    }
+    /* Place this under your about values mobile overrides in the <head> style block */
+    @media screen and (max-width: 768px) {
+        
+        /* 1. Unshackle the facility container boundaries */
+        .pa-facility .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-left: 12px !important;  /* Uniform edge safety padding matching the whole site */
+            padding-right: 12px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 2. Convert the split grid into a clean vertical stack (Image on top, text below) */
+        .pa-facility .pa-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 30px !important; /* Space between the image block and the description text below it */
+            box-sizing: border-box !important;
+        }
+
+        /* 3. Force the image wrapper to expand to full mobile width */
+        .pa-facility .pa-image-block {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 100% !important;
+            margin: 0 !important;
+        }
+
+        /* 4. Ensure the facility illustration behaves fluidly and doesn't distort */
+        .pa-facility .pa-image-block img {
+            width: 100% !important;
+            height: auto !important;          /* Prevents image squeezing or squishing */
+            display: block !important;
+            object-fit: cover !important;
+            border-radius: 12px !important;    /* Adds a clean rounded edge matching modern mobile viewports */
+        }
+
+        /* 5. Stretch and center align the description text content */
+        .pa-facility .pa-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            text-align: center !important;    /* Centers headers and paragraphs neatly */
+            padding: 0 10px !important;       /* Subtle internal breathing room */
+            box-sizing: border-box !important;
+        }
+
+        .pa-facility .pa-title {
+            font-size: 28px !important;       /* Clean mobile typography scale */
+            line-height: 1.3 !important;
+            margin-bottom: 15px !important;
+        }
+
+        /* 6. Transform the internal checkmark layout into organized mobile list items */
+        .pa-facility .pa-feature-grid {
+            display: flex !important;
+            flex-direction: column !important; /* Stack checkmarks vertically */
+            align-items: center !important;    /* Center the checklist items together */
+            gap: 12px !important;              /* Spacing between individual check lines */
+            margin-top: 25px !important;
+            width: 100% !important;
+        }
+
+        .pa-facility .pa-feature-grid div {
+            width: 100% !important;
+            max-width: 320px !important;       /* Keeps lines compact and neatly aligned */
+            text-align: left !important;       /* Keeps text reading naturally from the checkmark icon */
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;              /* Space directly between check icon and text string */
+            font-size: 15px !important;
+        }
+    }
+    /* Place this under your facility mobile overrides in the <head> style block */
+    @media screen and (max-width: 768px) {
+        
+        /* 1. Force the foundation section container to open up completely */
+        .ap-principles .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-left: 12px !important;  /* Uniform edge spacing to align with other sections */
+            padding-right: 12px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 2. Transition the layout grid into a single vertical stack */
+        .ap-principles .principles-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 16px !important; /* Perfect visual spacing between stacked cards */
+            box-sizing: border-box !important;
+        }
+
+        /* 3. Make each principle card scale wide to the safety margins */
+        .ap-principles .principle-card {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 100% !important;
+            padding: 35px 24px !important; /* Comfortable internal spacing around text */
+            text-align: center !important;  /* Centers headings and paragraphs */
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important; /* Keeps icons, svg layers, and titles centered together */
+        }
+
+        /* 4. Ensure custom icons/svg configurations stay beautifully proportioned */
+        .ap-principles .p-icon {
+            margin: 0 auto 15px auto !important; /* Centers icon circles and adds bottom breathing room */
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        /* Adjust header sizing for clean line wrapping on mobile devices */
+        .ap-principles .ap-centered-head h2 {
+            font-size: 28px !important;
+            line-height: 1.3 !important;
+        }
+    }
+    /* Place this under your principles mobile overrides in the <head> style block */
+    @media screen and (max-width: 768px) {
+        
+        /* 1. Unbind the mentor section container width limitations */
+        .ap-mentors .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-left: 12px !important;  /* Perfectly matches the visual edge alignment of the rest of the site */
+            padding-right: 12px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 2. Transform the split desktop grid into a unified single vertical column layout */
+        .ap-mentors .ap-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 35px !important; /* Visual layout separation between main content and profile card below it */
+            box-sizing: border-box !important;
+        }
+
+        /* 3. Scale and center align the text descriptions */
+        .ap-mentors .mentor-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            text-align: center !important;    /* Centers text strings and layout sub-headers natively */
+            box-sizing: border-box !important;
+            padding: 0 10px !important;
+        }
+
+        .ap-mentors .ap-title {
+            font-size: 28px !important;       /* Clean mobile typography scale */
+            line-height: 1.3 !important;
+            margin-bottom: 15px !important;
+        }
+
+        /* 4. Format side-by-side stats counters cleanly on mobile viewports */
+        .ap-mentors .mentor-stats {
+            display: flex !important;
+            flex-direction: row !important;   /* Keep side-by-side but give them full span */
+            justify-content: center !important;
+            gap: 20px !important;
+            margin: 25px 0 !important;
+            width: 100% !important;
+        }
+
+        .ap-mentors .m-stat-item {
+            flex: 1 !important;
+            max-width: 160px !important;      /* Keeps the numeric parameters looking balanced */
+            text-align: center !important;
+        }
+
+        /* 5. Center align the mentor criteria list components */
+        .ap-mentors .m-requirement-list {
+            display: inline-block !important;
+            text-align: left !important;      /* Aligns fontawesome badges symmetrically with text strings */
+            padding: 0 !important;
+            margin: 20px auto !important;
+            list-style: none !important;
+            max-width: 340px !important;      /* Holds list block tightly inside phone boundaries */
+            width: 100% !important;
+        }
+
+        .ap-mentors .m-requirement-list li {
+            margin-bottom: 12px !important;
+            display: flex !important;
+            align-items: flex-start !important;
+            gap: 10px !important;             /* Space between check/star badge icon and text string */
+            font-size: 14px !important;
+            line-height: 1.4 !important;
+        }
+
+        /* 6. Expand the profile card wrapper elements cleanly */
+        .ap-mentors .mentor-visual {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 100% !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            justify-content: center !important;
+        }
+
+        .ap-mentors .m-profile-card {
+            width: 100% !important;
+            max-width: 100% !important;       /* Breaks profile asset completely out of narrow limitations */
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important; /* Stack image element directly above profile description */
+            overflow: hidden !important;
+        }
+
+        .ap-mentors .m-profile-img img {
+            width: 100% !important;
+            height: auto !important;          /* Keeps high-density portrait layouts from getting compressed */
+            display: block !important;
+            object-fit: cover !important;
+        }
+
+        .ap-mentors .m-profile-info {
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 25px 20px !important;    /* Clean spacing inside the card block */
+            text-align: center !important;    /* Centers profile cards metadata summaries */
+        }
+    }
+    /* Forces the social icons into a single, beautifully spaced horizontal line */
+.brand-col .social-links {
+    display: flex !important;
+    flex-direction: row !important; /* Explicitly forces horizontal alignment */
+    flex-wrap: nowrap !important;   /* Prevents wrapping to a new line on small screens */
+    justify-content: center;       /* Centers the icons globally on mobile */
+    align-items: center;
+    gap: 35px;                     /* Creates that wide, clean gap from the sample image */
+    margin-top: 25px;              /* Adds some clean separation from the paragraph above */
+    width: 100%;
+}
+
+/* Styles the individual icons to look like the minimal gold design */
+.brand-col .social-links a {
+    display: inline-flex !important;
+    color: #c4a068;                /* Elegant gold color matching your reference */
+    font-size: 22px;               /* Matches the visual scale of the reference image */
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Smooth mobile tap/hover state */
+.brand-col .social-links a:active,
+.brand-col .social-links a:hover {
+    opacity: 0.8;
+    transform: scale(1.1);
+}
+
+    </style>
+</head>
+<body>
+<body class="kj-about-page">
+
+     <header class="header">
+    <div class="container nav-flex-container">
+        
+        <div class="logo">
+    <a href="home1.html">
+        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+    </a>
+</div>
+
+        <nav class="main-nav">
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="nav-item">Home <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="home1.html">Home-1</a></li>
+                        <li><a href="home2.html">Home-2</a></li>
+                    </ul>
+                </li>
+               <li><a href="about.html" class="nav-item active">About</a></li>
+                <li><a href="services.html" class="nav-item">Services</a></li>
+                <li><a href="blog.html" class="nav-item">Blog</a></li>
+                <li><a href="contact.html" class="nav-item">Contact</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-item">Dashboard <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="admin.html">Admin Dashboard</a></li>
+                        <li><a href="user.html">User Dashboard</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+         <div class="nav-right">
+    <div class="utility-icons">
+        <button id="theme-toggle" class="icon-btn" title="Toggle Dark/Light Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+        
+       <button type="button" class="btn btn-primary" id="rtl-toggle">
+  <span class="ltr-text"> RTL</span>
+  <span class="rtl-text" style="display:none;"> LTR</span>
+</button>
+        <button id="menu-open" class="icon-btn mobile-only-btn" title="Open Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div class="auth-buttons">
+        <a href="login.html" class="login-text">Login</a>
+        <a href="enroll.html" class="nav-enroll-btn">Enroll</a>
+
+    </div>
+</div>
+    </div>
+</header>
+
+        <section class="about-story-area">
+            <div class="container about-flex">
+                <div class="about-image">
+                    <img src="../plugins/images/image12.webp" alt="Our Story">
+                    <div class="since-tag">Since 2016</div>
+                </div>
+                <div class="about-content">
+                    <span class="sub-heading">Our Story</span>
+                    <h2>Where <span>Imagination</span> Meets Education</h2>
+                    <p>Founded in 2016, KidJoy started as a small local music club. We realized that children needed more than just a classroom; they needed a space to explore their physical and artistic potential simultaneously.</p>
+                    <p>Today, we serve over 1,200 students, helping them find their voice through the violin, their strength through football, and their vision through canvas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-values-area">
+            <div class="container">
+                <div class="values-grid">
+                    <div class="value-card">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>Our Mission</h3>
+                        <p>To provide a safe, high-energy environment where children can master professional skills in Music, Art, and Sports.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-eye"></i>
+                        <h3>Our Vision</h3>
+                        <p>To become the world's leading activity center that bridge the gap between creative play and professional mastery.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <main class="kj-premium-about">
+
+       <section class="pa-facility">
+        <div class="container pa-grid">
+            <div class="pa-image-block">
+                <img src="../plugins/images/image13.webp" alt="Professional Music Hall">
+                
+            </div>
+            <div class="pa-content">
+                <h2 class="pa-title">Built for <span>Inspiration.</span></h2>
+                <p>Our facility is more than a center; it is a curated environment. From acoustically treated music suites to high-ceiling sports turfs and naturally lit art studios, every inch of KidJoy is designed to foster mastery.</p>
+                <div class="pa-feature-grid">
+                    <div><i class="fas fa-check"></i> Biometric Access Control</div>
+                    <div><i class="fas fa-check"></i> Professional-Grade Equipment</div>
+                    <div><i class="fas fa-check"></i> Low Student-to-Teacher Ratio</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pa-dashboard gray-bg">
+        <div class="container pa-grid reverse">
+            <div class="pa-content">
+                <h2 class="pa-title">The <span>Digital</span> Advantage</h2>
+                <p>We respect your time. Our integrated Parent Portal streamlines the administrative side of your child's education so you can focus on their growth.</p>
+                <ul class="pa-dash-list">
+                    <li><strong><i class="fas fa-id-card"></i> Digital Waivers:</strong> Sign and store safety documents once, digitally.</li>
+                    <li><strong><i class="fas fa-calendar-day"></i> Live Scheduling:</strong> Real-time access to session timings and progress reports.</li>
+                    <li><strong><i class="fas fa-credit-card"></i> Secure Billing:</strong> Automated, transparent fee management and history.</li>
+                </ul>
+            </div>
+            <div class="pa-image-block">
+                <img src="../plugins/images/image14.webp" alt="Parent Dashboard Interface">
+            </div>
+        </div>
+    </section> 
+
+
+</main>
+<section class="ap-principles gray-bg">
+    <div class="container">
+        <div class="ap-centered-head">
+            <span class="ap-overline">◈ Our Foundation ◈</span>
+            <h2 class="ap-title">The <span>Principles</span> We Live By</h2>
+            <p>⸻ Beyond the curriculum, these four pillars guide our academy. ⸻</p>
+        </div>
+
+        <div class="principles-grid">
+            <div class="principle-card">
+                <div class="p-icon purple">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <h3>Empathy First</h3>
+                <p>We meet every child at their unique skill level, fostering genuine confidence before introducing competition.</p>
+            </div>
+
+            <div class="principle-card">
+                <div class="p-icon orange">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <h3>Tech-Enabled Growth</h3>
+                <p>Leveraging our custom Parent Portal to keep families connected to their child's progress through real-time updates.</p>
+            </div>
+
+            <div class="principle-card">
+    <div class="p-icon purple">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0zM9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1zM10.75 9l-1.25 1.25L8.25 9H10.75z"/>
+            <path d="M14.778.085A.5.5 0 0 1 15 .5V8c0 .5-.454 1.32-2.384 2.49l-.008.004-.014.008L12 10.86l-.594-.358c-.014-.008-.014-.008-.014-.008L11.384 10.5c-1.93-1.17-2.384-1.99-2.384-2.49V.5a.5.5 0 0 1 .5-.5c.221 0 .462.03.698.073.356.066.732.187 1.056.392A4.632 4.632 0 0 0 12 1.345c.428-.47.932-.776 1.346-.948a3.33 3.33 0 0 1 1.056-.392c.236-.043.477-.073.698-.073z"/>
+        </svg>
+    </div>
+    <h3> Uncompromising Safety</h3>
+    <p>From biometric access control to background-checked mentors, your child's security is our mechanical necessity.</p>
+</div>
+
+            <div class="principle-card">
+                <div class="p-icon orange">
+                    <i class="fa-solid fa-gem"></i>
+                </div>
+                <h3>Professional Rigor</h3>
+                <p>We treat Creative Arts with the same discipline and elite focus as competitive athletics or academics.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="ap-mentors">
+    <div class="container">
+        <div class="ap-grid">
+            
+            <div class="mentor-content">
+                <span class="ap-overline">◈ INDUSTRY LEADERS ◈</span>
+                <h2 class="ap-title">Guided by Mastery</h2>
+                <p>We believe that to inspire greatness, one must be taught by greatness. Our instructors aren't just supervisors—they are certified masters of their respective crafts.</p>
+                
+                <div class="mentor-stats">
+                    <div class="m-stat-item">
+                        <strong>100%</strong>
+                        <span>Vetted Professionals</span>
+                    </div>
+                    <div class="m-stat-item">
+                        <strong>10+</strong>
+                        <span>Years Avg. Experience</span>
+                    </div>
+                </div>
+
+                <ul class="m-requirement-list">
+                    <li><i class="fas fa-certificate"></i> Background-Checked & Pediatric Safety Certified</li>
+                    <li><i class="fas fa-award"></i> Degree-Holding Music & Art Instructors</li>
+                    <li><i class="fas fa-medal"></i> Professional-League Athletic Coaches</li>
+                </ul>
+            </div>
+
+            <div class="mentor-visual">
+                <div class="m-profile-card">
+                    <div class="m-profile-img">
+                        <img src="../plugins/images/image15.webp" alt="Lead Instructor">
+                    </div>
+                    <div class="m-profile-info">
+                        <h3><span>✦</span> The KidJoy Standard</h3>
+                        <p>Every mentor undergoes a 4-week specialized induction into our <strong>Empathy-First</strong> methodology before leading their first session.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+        <footer class="footer-section">
+    <div class="container footer-grid">
+        
+        <div class="footer-col brand-col">
+            <div class="logo">
+                <a href="home1.html">
+                    <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+                </a>
+            </div>
+            <p>Empowering children through creativity and movement. Our centers provide a safe, joyful space for Music, Art, and Sports.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="about.html">About Our Center</a></li>
+                <li><a href="services.html">Activity Programs</a></li>
+                <li><a href="blog.html">Latest News</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Parent Portal</h4>
+            <ul class="footer-links">
+                <li><a href="user.html">Member Dashboard</a></li>
+                <li><a href="sign up.html">Register a Child</a></li>
+                <li><a href="login.html">Sign Digital Waiver</a></li>
+                <li><a href="#">Payment History</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Newsletter</h4>
+            <p>Get activity ideas and schedule updates in your inbox.</p>
+            <form class="footer-subscribe">
+                <input type="email" placeholder="Email Address">
+                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>&copy; 2026 KidJoy Activity Center. All rights reserved.</p>
+            <div class="bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script>
+    // 1. Instantly check and apply the saved preference on page load
+    if (localStorage.getItem('direction') === 'rtl') {
+        document.body.classList.add('rtl-mode');
+        document.documentElement.setAttribute('dir', 'rtl');
+        
+        // Handle button text visibility if the element exists yet
+        const rtlToggle = document.getElementById('rtl-toggle');
+        if (rtlToggle) {
+            rtlToggle.querySelector('.ltr-text').style.display = 'none';
+            rtlToggle.querySelector('.rtl-text').style.display = 'inline';
+        }
+    }
+
+    // 2. Listen for clicks to toggle the mode and save the new state
+    document.getElementById('rtl-toggle').addEventListener('click', function() {
+        document.body.classList.toggle('rtl-mode');
+        
+        const ltrText = this.querySelector('.ltr-text');
+        const rtlText = this.querySelector('.rtl-text');
+
+        if (document.body.classList.contains('rtl-mode')) {
+            document.documentElement.setAttribute('dir', 'rtl');
+            localStorage.setItem('direction', 'rtl'); // Saves state to browser
+            
+            if (ltrText && rtlText) {
+                ltrText.style.display = 'none';
+                rtlText.style.display = 'inline';
+            }
+        } else {
+            document.documentElement.setAttribute('dir', 'ltr');
+            localStorage.setItem('direction', 'ltr'); // Saves state to browser
+            
+            if (ltrText && rtlText) {
+                ltrText.style.display = 'inline';
+                rtlText.style.display = 'none';
+            }
+        }
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const themeBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    // 1. Check for saved user preference on load
+    const darkMode = localStorage.getItem('dark-mode');
+    if (darkMode === 'enabled') {
+        body.classList.add('dark-mode');
+        themeBtn.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+    }
+
+    // 2. Toggle Logic
+    themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        
+        const icon = themeBtn.querySelector('i');
+        if (body.classList.contains('dark-mode')) {
+            localStorage.setItem('dark-mode', 'enabled');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            localStorage.setItem('dark-mode', 'disabled');
+            icon.classList.replace('fa-sun', 'fa-moon');
+        }
+    });
+});
+</script>
+ <script>
+    document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        e.preventDefault();
+        
+        if (!document.getElementById('vault-injected-menu')) {
+            const menuHTML = `
+                <div id="vault-injected-menu" class="v-sidebar">
+                     <div class="logo">
+    <a href="home1.html">
+        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+    </a>
+</div>
+                    <ul class="v-nav">
+                        <li class="v-has-drop">
+                            <a href="#" class="v-trigger">Home <i class="fas fa-chevron-down"></i></a>
+                            <ul class="v-sub">
+                                <li><a href="home1.html">Home 1</a></li>
+                                <li><a href="home2.html">Home 2</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li class="v-has-drop">
+    <a href="#" class="v-trigger">Dashboard <i class="fas fa-chevron-down"></i></a>
+    <ul class="v-sub">
+        <!-- Swapped these to match correctly -->
+        <li><a href="user.html">User</a></li> 
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+</li>
+                    </ul>
+                    <div class="v-footer">
+                        <div class="v-btns">
+                            <a href="login.html" class="v-login">Login</a>
+                            <a href="enroll.html" class="nav-enroll-btn">Enroll</a>
+                        </div>
+                        <div class="v-utils">
+                            <button class="v-box" id="v-dark-btn">🌙</button>
+                            <button class="v-box" id="v-rtl-btn">RTL</button>
+                        </div>
+                    </div>
+                </div>`;
+            document.body.insertAdjacentHTML('beforeend', menuHTML);
+            
+            // --- FIXED LOGIC START ---
+
+            // 1. Dark Mode Toggle (Connects to your main theme-toggle)
+            document.getElementById('v-dark-btn').onclick = () => {
+                document.getElementById('theme-toggle').click();
+            };
+
+            // 2. RTL Toggle (Connects to your main rtl-toggle)
+            document.getElementById('v-rtl-btn').onclick = () => {
+                document.getElementById('rtl-toggle').click();
+            };
+
+            // --- FIXED LOGIC END ---
+
+            document.querySelectorAll('.v-trigger').forEach(btn => {
+                btn.onclick = (event) => {
+                    event.preventDefault();
+                    btn.parentElement.classList.toggle('active');
+                };
+            });
+
+            document.getElementById('v-close-btn').onclick = () => {
+                document.getElementById('vault-injected-menu').classList.remove('open');
+                document.body.style.overflow = 'auto';
+            };
+        }
+
+        const menu = document.getElementById('vault-injected-menu');
+        menu.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+});
+</script>
+<script>
+  // This waits for your menu to be injected, then finds the active link
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+      setTimeout(() => {
+        const currentPage = window.location.pathname.split("/").pop() || "index.html";
+        const activeLink = document.querySelector(`#vault-injected-menu a[href="${currentPage}"]`);
+        if (activeLink) {
+          activeLink.style.color = "#ff6b6b";
+          activeLink.style.fontWeight = "bold";
+        }
+      }, 10); // Small delay to ensure the menu is in the DOM
+    }
+  });
+</script>
+<script>
+// Monitor the main document state to keep your dynamic sidebar text synchronized 
+document.addEventListener('click', function(e) {
+    // 1. Check if the user clicked the sidebar RTL button
+    if (e.target && e.target.id === 'v-rtl-btn') {
+        setTimeout(updateSidebarRTLText, 10);
+    }
+    
+    // 2. Check if the user clicked the mobile menu trigger to open the sidebar
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        // Wait a split second for your original script to inject the menu first
+        setTimeout(updateSidebarRTLText, 10);
+    }
+});
+
+/**
+ * Checks the true document direction state and forces 
+ * the sidebar button text to stay accurately in sync.
+ */
+function updateSidebarRTLText() {
+    const sidebarRtlBtn = document.getElementById('v-rtl-btn');
+    const mainRtlToggle = document.getElementById('rtl-toggle');
+    
+    if (!sidebarRtlBtn) return; // Sidebar isn't rendered yet, skip gracefully
+    
+    // Check if the page is currently RTL (either by checking your main toggle state or the HTML tag)
+    const isRTL = document.documentElement.dir === 'rtl' || 
+                  document.body.classList.contains('rtl') || 
+                  (mainRtlToggle && (mainRtlToggle.checked || mainRtlToggle.classList.contains('active')));
+
+    // Dynamic Text Update Layer
+    if (isRTL) {
+        sidebarRtlBtn.textContent = 'LTR';
+    } else {
+        sidebarRtlBtn.textContent = 'RTL';
+    }
+}
+</script>
+<script>
+// A completely independent script to insert the button into your menu dynamically
+document.addEventListener('click', function (e) {
+    // Check if the hamburger menu was clicked
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        
+        // Wait a split second for your main code to generate the HTML
+        setTimeout(() => {
+            const menu = document.getElementById('vault-injected-menu');
+            
+            // If the menu exists and doesn't have the close button yet, inject it!
+            if (menu && !document.getElementById('v-close-btn')) {
+                const closeBtn = document.createElement('button');
+                closeBtn.id = 'v-close-btn';
+                closeBtn.innerHTML = '&times;';
+                
+                // Style it neatly to sit in the top right
+                closeBtn.style.cssText = `
+                    position: absolute;
+                    top: 15px;
+                    right: 20px;
+                    background: none;
+                    border: none;
+                    color: white;
+                    font-size:50px;
+                    cursor: pointer;
+                    line-height: 1;
+                    z-index: 1000;
+                `;
+                
+                // Insert it right at the top of the menu container
+                menu.prepend(closeBtn);
+                
+                /* Your original code automatically binds to this ID once it's created,
+                  but since it was created late, we bind the click action directly here too.
+                */
+                closeBtn.onclick = () => {
+                    menu.classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                };
+            }
+        }, 10); // 10ms execution delay ensures your main script runs first
+    }
+});
+</script>
+</body>
+</html>

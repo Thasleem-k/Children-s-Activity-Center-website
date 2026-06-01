@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidJoy | Children's Activity Center - Music, Art & Sports</title>
+    <link rel="icon" href="../assets/images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+</head>
+<style>
+    /* Forces the social icons into a single, beautifully spaced horizontal line */
+.brand-col .social-links {
+    display: flex !important;
+    flex-direction: row !important; /* Explicitly forces horizontal alignment */
+    flex-wrap: nowrap !important;   /* Prevents wrapping to a new line on small screens */
+    justify-content: center;       /* Centers the icons globally on mobile */
+    align-items: center;
+    gap: 35px;                     /* Creates that wide, clean gap from the sample image */
+    margin-top: 25px;              /* Adds some clean separation from the paragraph above */
+    width: 100%;
+}
+
+/* Styles the individual icons to look like the minimal gold design */
+.brand-col .social-links a {
+    display: inline-flex !important;
+    color: #c4a068;                /* Elegant gold color matching your reference */
+    font-size: 22px;               /* Matches the visual scale of the reference image */
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Smooth mobile tap/hover state */
+.brand-col .social-links a:active,
+.brand-col .social-links a:hover {
+    opacity: 0.8;
+    transform: scale(1.1);
+}
+/* 1. Force the button container into a single horizontal row */
+.social-pills {
+    display: flex !important;
+    flex-direction: row !important; /* Locks buttons side-by-side */
+    flex-wrap: nowrap !important;   /* Strictly prevents them from wrapping down */
+    justify-content: center;       /* Centers the row on the mobile screen */
+    align-items: center;
+    gap: 10px;                     /* Tight gap so they fit across the screen width */
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* 2. Style the buttons to sit neatly in that single row */
+.social-pills .social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;                      /* Space between the icon and text inside the button */
+    flex: 1;                       /* Dynamically resizes buttons to share the row equally */
+    min-width: 0;                  /* Allows flex-grow/shrink to work correctly */
+    padding: 12px 8px;             /* Vertical and horizontal padding */
+    
+    font-size: 14px;               /* Clean font sizing for mobile */
+    font-weight: 600;
+    color: #ffffff;                /* White text/icon color */
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.2s ease;
+}
+
+/* 3. Unique background colors matching your login types */
+.social-pills .google-login {
+    background-color: #df4a32; /* Google Red */
+}
+
+.social-pills .twitter-login {
+    background-color: #1da1f2; /* Twitter Blue */
+}
+
+.social-pills .facebook-login {
+    background-color: #3b5998; /* Facebook Blue */
+}
+
+/* Tap state feedback for mobile users */
+.social-pills .social-btn:active {
+    transform: scale(0.97);
+    opacity: 0.9;
+}
+</style>
+<body>
+
+   <header class="header">
+    <div class="container nav-flex-container">
+        
+        <div class="logo">
+    <a href="home1.html">
+        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+    </a>
+</div>
+
+        <nav class="main-nav">
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="nav-item">Home <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="home1.html">Home-1</a></li>
+                        <li><a href="home2.html">Home-2</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html" class="nav-item">About</a></li>
+                <li><a href="services.html" class="nav-item">Services</a></li>
+                <li><a href="blog.html" class="nav-item">Blog</a></li>
+                <li><a href="contact.html" class="nav-item active">Contact</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-item">Dashboard <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="admin.html">Admin Dashboard</a></li>
+                        <li><a href="user.html">User Dashboard</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-right">
+    <div class="utility-icons">
+        <button id="theme-toggle" class="icon-btn" title="Toggle Dark/Light Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+        
+        <button type="button" class="btn btn-primary" id="rtl-toggle">
+  <span class="ltr-text"> RTL</span>
+  <span class="rtl-text" style="display:none;"> LTR</span>
+</button>
+        <button id="menu-open" class="icon-btn mobile-only-btn" title="Open Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div class="auth-buttons">
+        <a href="login.html" class="login-text">Login</a>
+        <a href="enroll.html" class="nav-enroll-btn">Enroll</a>
+
+    </div>
+</div>
+    </div>
+</header>
+
+    
+    <section class="contact-hero">
+        <div class="container">
+            <h1 class="hero-title">Let's Start Your <span>Adventure</span></h1>
+            <p class="hero-subtitle">
+                Book a room, plan an event, or check availability. We respond to inquiries within 2 hours.
+            </p>
+        </div>
+    </section>
+
+   <section class="contact-info-section">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="info-card">
+                <div class="icon-box phone-bg">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <span class="label">PHONE</span>
+                <h3>(555) ESC-APES</h3>
+                <p>Sun—Thu 2pm—10pm | Fri—Sat 10am—12am</p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon-box email-bg">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <span class="label">EMAIL</span>
+                <h3>hello@vaultescape.com</h3>
+                <p>Response within 2 hours</p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon-box venue-bg">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <span class="label">VENUE</span>
+                <h3>123 Mystery Lane</h3>
+                <p>New York, NY 10001</p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon-box time-bg">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <span class="label">BEST TIME</span>
+                <h3>Weekends: 10am—VaultEscape</h3>
+                <p>Private bookings only</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="contact-form-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-7">
+                <div class="section-label">
+                    <span class="gold-line"></span> CONNECT
+                </div>
+                <h2 class="serif-title">Inquiry Form</h2>
+                <p class="form-intro">Complete the form below to inquire about group bookings or custom events. Individual bookings can be made directly via our <a href="#" class="gold-link">Rooms page</a>.</p>
+                
+                <form class="vault-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name *</label>
+                            <input type="text" placeholder="First Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name *</label>
+                            <input type="text" placeholder="Last Name" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="text" placeholder="(555) 000-0000">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Interested Room</label>
+                        <select>
+                            <option>Select a room (optional)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Message *</label>
+                        <textarea placeholder="Tell us about your group size, date, or special occasion..." required></textarea>
+                    </div>
+                    <div class="form-check">
+    <input type="checkbox" id="terms">
+    <label for="terms">I understand that submitting this form is an inquiry only and does not guarantee a booking until confirmed by a Game Master and payment is processed.</label>
+</div>
+                    <button type="submit" class="btn-navy-submit">Send Inquiry &nearrow;</button>
+                </form>
+            </div>
+
+            <div class="col-md-5">
+                <div class="section-label">
+                    <span class="gold-line"></span> FIND US
+                </div>
+                <h2 class="serif-title">Our Location</h2>
+                <p class="location-desc">Located in the heart of Midtown Manhattan. Parking is available in the building garage on floors B1–B3.</p>
+                
+                <div class="map-container">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.422196942733!2d-73.9873196845939!3d40.75889497932681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480239%3A0x773b94f38d63a8!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1712850000000!5m2!1sen!2sus" 
+        width="100%" 
+        height="300" 
+        style="border:0; display: block;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+
+                <div class="follow-section">
+                    
+                    <div class="follow-section">
+    <div class="section-label">
+        <span class="gold-line"></span> CONNECT FAST
+    </div>
+    <div class="social-pills">
+        <!-- Google Login Action Button -->
+        <button onclick="handleSocialLogin('Google')" class="social-btn google-login">
+            <i class="fab fa-google"></i> Google
+        </button>
+        
+        <!-- Twitter/X Login Action Button -->
+        <button onclick="handleSocialLogin('Twitter')" class="social-btn twitter-login">
+            <i class="fab fa-twitter"></i> Twitter
+        </button>
+        
+        <!-- Facebook Login Action Button -->
+        <button onclick="handleSocialLogin('Facebook')" class="social-btn facebook-login">
+            <i class="fab fa-facebook-f"></i> Facebook
+        </button>
+    </div>
+</div>
+                </div>
+
+                <div class="booking-notice">
+                    <p><strong>Booking Notice</strong> — Please arrive 15 minutes prior to your scheduled start time for briefing. Groups arriving late may have their game time reduced. All sales are final.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer class="footer-section">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <div class="logo">
+                    <a href="home1.html">
+                        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+                    </a>
+                </div>
+                <p>Empowering children through creativity and movement. Our centers provide a safe, joyful space for Music, Art, and Sports.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Our Center</a></li>
+                    <li><a href="services.html">Activity Programs</a></li>
+                    <li><a href="blog.html">Latest News</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Parent Portal</h4>
+                <ul class="footer-links">
+                    <li><a href="user.html">Member Dashboard</a></li>
+                    <li><a href="sign up.html">Register a Child</a></li>
+                    <li><a href="login.html">Sign Digital Waiver</a></li>
+                    <li><a href="#">Payment History</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Get activity ideas and schedule updates in your inbox.</p>
+                <form class="footer-subscribe">
+                    <input type="email" placeholder="Email Address">
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container bottom-flex">
+                <p>© 2026 KidJoy Activity Center. All rights reserved.</p>
+                <div class="bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script>
+/**
+ * Global Social Authentication Routing Handler
+ * @param {string} providerName - Name of the chosen platform ('Google', 'Twitter', 'Facebook')
+ */
+function handleSocialLogin(providerName) {
+    console.log("Initializing secure authentication loop for platform: " + providerName);
+    
+    // Friendly UI notice so users know processing has started
+    alert("Connecting to safe secure login tunnel with " + providerName + "...");
+
+    // Environment Routing Table Configuration
+    switch(providerName) {
+        case 'Google':
+            // Production Endpoint Example: 
+            // window.location.href = "https://your-api.com/auth/google";
+            window.location.href = "https://accounts.google.com/oauth2/v2/auth"; 
+            break;
+            
+        case 'Twitter':
+            // Production Endpoint Example:
+            // window.location.href = "https://your-api.com/auth/twitter";
+            window.location.href = "https://twitter.com/i/oauth2/authorize";
+            break;
+            
+        case 'Facebook':
+            // Production Endpoint Example:
+            // window.location.href = "https://your-api.com/auth/facebook";
+            window.location.href = "https://www.facebook.com/v18.0/dialog/oauth";
+            break;
+            
+        default:
+            console.error("Authentication method requested is not registered inside configuration scope.");
+    }
+}
+</script>
+    <script>
+        // 1. Directional Management (RTL/LTR) State Engine
+        if (localStorage.getItem('direction') === 'rtl') {
+            document.body.classList.add('rtl-mode');
+            document.documentElement.setAttribute('dir', 'rtl');
+            
+            const rtlToggle = document.getElementById('rtl-toggle');
+            if (rtlToggle) {
+                rtlToggle.querySelector('.ltr-text').style.display = 'none';
+                rtlToggle.querySelector('.rtl-text').style.display = 'inline';
+            }
+        }
+
+        document.getElementById('rtl-toggle').addEventListener('click', function() {
+            document.body.classList.toggle('rtl-mode');
+            
+            const ltrText = this.querySelector('.ltr-text');
+            const rtlText = this.querySelector('.rtl-text');
+
+            if (document.body.classList.contains('rtl-mode')) {
+                document.documentElement.setAttribute('dir', 'rtl');
+                localStorage.setItem('direction', 'rtl');
+                
+                if (ltrText && rtlText) {
+                    ltrText.style.display = 'none';
+                    rtlText.style.display = 'inline';
+                }
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+                localStorage.setItem('direction', 'ltr');
+                
+                if (ltrText && rtlText) {
+                    ltrText.style.display = 'inline';
+                    rtlText.style.display = 'none';
+                }
+            }
+        });
+
+        // 2. Visual Theme Management (Dark/Light mode) Engine
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeBtn = document.getElementById('theme-toggle');
+            const body = document.body;
+
+            const darkMode = localStorage.getItem('dark-mode');
+            if (darkMode === 'enabled') {
+                body.classList.add('dark-mode');
+                themeBtn.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+            }
+
+            themeBtn.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                
+                const icon = themeBtn.querySelector('i');
+                if (body.classList.contains('dark-mode')) {
+                    localStorage.setItem('dark-mode', 'enabled');
+                    icon.classList.replace('fa-moon', 'fa-sun');
+                } else {
+                    localStorage.setItem('dark-mode', 'disabled');
+                    icon.classList.replace('fa-sun', 'fa-moon');
+                }
+            });
+        });
+</script>
+    <script>
+    document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        e.preventDefault();
+        
+        if (!document.getElementById('vault-injected-menu')) {
+            const menuHTML = `
+                <div id="vault-injected-menu" class="v-sidebar">
+                     <div class="logo">
+    <a href="home1.html">
+        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+    </a>
+</div>
+                    <ul class="v-nav">
+                        <li class="v-has-drop">
+                            <a href="#" class="v-trigger">Home <i class="fas fa-chevron-down"></i></a>
+                            <ul class="v-sub">
+                                <li><a href="home1.html">Home 1</a></li>
+                                <li><a href="home2.html">Home 2</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li class="v-has-drop">
+    <a href="#" class="v-trigger">Dashboard <i class="fas fa-chevron-down"></i></a>
+    <ul class="v-sub">
+        <!-- Swapped these to match correctly -->
+        <li><a href="user.html">User</a></li> 
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+</li>
+                    </ul>
+                    <div class="v-footer">
+                        <div class="v-btns">
+                            <a href="login.html" class="v-login">Login</a>
+                            <a href="enroll.html" class="nav-enroll-btn">Enroll</a>
+                        </div>
+                        <div class="v-utils">
+                            <button class="v-box" id="v-dark-btn">🌙</button>
+                            <button class="v-box" id="v-rtl-btn">RTL</button>
+                        </div>
+                    </div>
+                </div>`;
+            document.body.insertAdjacentHTML('beforeend', menuHTML);
+            
+            // --- FIXED LOGIC START ---
+
+            // 1. Dark Mode Toggle (Connects to your main theme-toggle)
+            document.getElementById('v-dark-btn').onclick = () => {
+                document.getElementById('theme-toggle').click();
+            };
+
+            // 2. RTL Toggle (Connects to your main rtl-toggle)
+            document.getElementById('v-rtl-btn').onclick = () => {
+                document.getElementById('rtl-toggle').click();
+            };
+
+            // --- FIXED LOGIC END ---
+
+            document.querySelectorAll('.v-trigger').forEach(btn => {
+                btn.onclick = (event) => {
+                    event.preventDefault();
+                    btn.parentElement.classList.toggle('active');
+                };
+            });
+
+            document.getElementById('v-close-btn').onclick = () => {
+                document.getElementById('vault-injected-menu').classList.remove('open');
+                document.body.style.overflow = 'auto';
+            };
+        }
+
+        const menu = document.getElementById('vault-injected-menu');
+        menu.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+});
+</script>
+<script>
+// Monitor the main document state to keep your dynamic sidebar text synchronized 
+document.addEventListener('click', function(e) {
+    // 1. Check if the user clicked the sidebar RTL button
+    if (e.target && e.target.id === 'v-rtl-btn') {
+        setTimeout(updateSidebarRTLText, 10);
+    }
+    
+    // 2. Check if the user clicked the mobile menu trigger to open the sidebar
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        // Wait a split second for your original script to inject the menu first
+        setTimeout(updateSidebarRTLText, 10);
+    }
+});
+
+/**
+ * Checks the true document direction state and forces 
+ * the sidebar button text to stay accurately in sync.
+ */
+function updateSidebarRTLText() {
+    const sidebarRtlBtn = document.getElementById('v-rtl-btn');
+    const mainRtlToggle = document.getElementById('rtl-toggle');
+    
+    if (!sidebarRtlBtn) return; // Sidebar isn't rendered yet, skip gracefully
+    
+    // Check if the page is currently RTL (either by checking your main toggle state or the HTML tag)
+    const isRTL = document.documentElement.dir === 'rtl' || 
+                  document.body.classList.contains('rtl') || 
+                  (mainRtlToggle && (mainRtlToggle.checked || mainRtlToggle.classList.contains('active')));
+
+    // Dynamic Text Update Layer
+    if (isRTL) {
+        sidebarRtlBtn.textContent = 'LTR';
+    } else {
+        sidebarRtlBtn.textContent = 'RTL';
+    }
+}
+</script>
+<script>
+// A completely independent script to insert the button into your menu dynamically
+document.addEventListener('click', function (e) {
+    // Check if the hamburger menu was clicked
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        
+        // Wait a split second for your main code to generate the HTML
+        setTimeout(() => {
+            const menu = document.getElementById('vault-injected-menu');
+            
+            // If the menu exists and doesn't have the close button yet, inject it!
+            if (menu && !document.getElementById('v-close-btn')) {
+                const closeBtn = document.createElement('button');
+                closeBtn.id = 'v-close-btn';
+                closeBtn.innerHTML = '&times;';
+                
+                // Style it neatly to sit in the top right
+                closeBtn.style.cssText = `
+                    position: absolute;
+                    top: 15px;
+                    right: 20px;
+                    background: none;
+                    border: none;
+                    color: white;
+                    font-size:50px;
+                    cursor: pointer;
+                    line-height: 1;
+                    z-index: 1000;
+                `;
+                
+                // Insert it right at the top of the menu container
+                menu.prepend(closeBtn);
+                
+                /* Your original code automatically binds to this ID once it's created,
+                  but since it was created late, we bind the click action directly here too.
+                */
+                closeBtn.onclick = () => {
+                    menu.classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                };
+            }
+        }, 10); // 10ms execution delay ensures your main script runs first
+    }
+});
+</script>
+<script>
+  // This waits for your menu to be injected, then finds the active link
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+      setTimeout(() => {
+        const currentPage = window.location.pathname.split("/").pop() || "index.html";
+        const activeLink = document.querySelector(`#vault-injected-menu a[href="${currentPage}"]`);
+        if (activeLink) {
+          activeLink.style.color = "#ff6b6b";
+          activeLink.style.fontWeight = "bold";
+        }
+      }, 10); // Small delay to ensure the menu is in the DOM
+    }
+  });
+</script>
+</body>
+</html>
